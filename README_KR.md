@@ -7,7 +7,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6.svg)](https://www.typescriptlang.org/)
 [![React 19 Ready](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
 
-[English Documentation (영문 문서)](./README.md)
+[English Documentation (영문 문서)](https://github.com/JungHyunY/BDS/blob/main/README.md)
 
 ---
 

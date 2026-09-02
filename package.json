@@ -1,6 +1,6 @@
 {
   "name": "blueward-design-system",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Official Enterprise React UI Design System for Blueward (BDS) - Tailored for Dashboards, Observability, and SAP Fiori Workflows",
   "author": "Blueward Team",
   "license": "MIT",
@@ -72,5 +72,13 @@
   "style": "dist/style.css",
   "bin": {
     "blueward-mcp": "./mcp/index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JungHyunY/BDS.git"
+  },
+  "homepage": "https://github.com/JungHyunY/BDS#readme",
+  "bugs": {
+    "url": "https://github.com/JungHyunY/BDS/issues"
   }
 }
