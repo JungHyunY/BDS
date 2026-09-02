@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "blueward-design-system": {
+      "command": "node",
+      "args": [
+        "D:/projects/blueward-design-system/mcp/index.js"
+      ]
+    }
+  }
+}
