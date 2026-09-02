@@ -1,0 +1,14 @@
+node_modules/
+src/
+!src/tokens/
+!src/index.d.ts
+public/
+index.html
+vite.config.js
+vite.lib.config.js
+tailwind.config.js
+postcss.config.js
+.git/
+.github/
+scratch/
+*.log

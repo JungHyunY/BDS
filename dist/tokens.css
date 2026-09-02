@@ -1,0 +1,14 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --bds-primary: #0066FF;
+  --bds-primary-rgb: 0, 102, 255;
+  --bds-electric: #00C2FF;
+  --bds-dark-bg: #060B18;
+  --bds-dark-surface: #0B132B;
+  --bds-light-bg: #F8FAFC;
+  --bds-radius: 12px;
+  --bds-font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --bds-font-mono: "JetBrains Mono", monospace;
+}
