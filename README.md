@@ -2,7 +2,7 @@
 
 > **Enterprise React UI Component Library & Design System tailored for Dashboard, Observability, and SAP Fiori Workflows.**
 
-[![npm version](https://img.shields.io/npm/v/@blueward/design-system.svg?color=blue)](https://www.npmjs.com/package/@blueward/design-system)
+[![npm version](https://img.shields.io/npm/v/blueward-design-system.svg?color=blue)](https://www.npmjs.com/package/blueward-design-system)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6.svg)](https://www.typescriptlang.org/)
 [![React 19 Ready](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
@@ -33,13 +33,13 @@
 ## 3. Installation
 
 ```bash
-npm install @blueward/design-system clsx tailwind-merge
+npm install blueward-design-system clsx tailwind-merge
 ```
 
 Or using Yarn / pnpm:
 ```bash
-yarn add @blueward/design-system clsx tailwind-merge
-pnpm add @blueward/design-system clsx tailwind-merge
+yarn add blueward-design-system clsx tailwind-merge
+pnpm add blueward-design-system clsx tailwind-merge
 ```
 
 ---
@@ -54,7 +54,7 @@ import {
   BdsObjectHeader,
   BdsDataTable,
   BdsThemeProvider
-} from '@blueward/design-system';
+} from 'blueward-design-system';
 import { Database } from 'lucide-react';
 
 export function App() {

@@ -2,7 +2,7 @@
 
 > **대시보드, 관제 모니터링, SAP Fiori 워크플로우에 최적화된 엔터프라이즈 React UI 컴포넌트 라이브러리**
 
-[![npm version](https://img.shields.io/npm/v/@blueward/design-system.svg?color=blue)](https://www.npmjs.com/package/@blueward/design-system)
+[![npm version](https://img.shields.io/npm/v/blueward-design-system.svg?color=blue)](https://www.npmjs.com/package/blueward-design-system)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6.svg)](https://www.typescriptlang.org/)
 [![React 19 Ready](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
@@ -34,13 +34,13 @@
 ## 3. 설치 방법
 
 ```bash
-npm install @blueward/design-system clsx tailwind-merge
+npm install blueward-design-system clsx tailwind-merge
 ```
 
 또는 Yarn / pnpm:
 ```bash
-yarn add @blueward/design-system clsx tailwind-merge
-pnpm add @blueward/design-system clsx tailwind-merge
+yarn add blueward-design-system clsx tailwind-merge
+pnpm add blueward-design-system clsx tailwind-merge
 ```
 
 ---
@@ -55,7 +55,7 @@ import {
   BdsObjectHeader,
   BdsDataTable,
   BdsThemeProvider
-} from '@blueward/design-system';
+} from 'blueward-design-system';
 import { Database } from 'lucide-react';
 
 export function App() {

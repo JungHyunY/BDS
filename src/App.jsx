@@ -577,9 +577,9 @@ export default function App() {
                 <p className="text-xs text-slate-500">터미널에 아래 한 줄만 입력하면 바로 라이브러리를 가져올 수 있어요.</p>
               </div>
               <div className="p-4 rounded-xl bg-slate-950 text-slate-200 font-mono text-xs flex items-center justify-between">
-                <span className="text-emerald-400">npm install @blueward/design-system clsx tailwind-merge</span>
+                <span className="text-emerald-400">npm install blueward-design-system clsx tailwind-merge</span>
                 <button
-                  onClick={() => copyToClipboard('npm install @blueward/design-system clsx tailwind-merge', 'npm_inst')}
+                  onClick={() => copyToClipboard('npm install blueward-design-system clsx tailwind-merge', 'npm_inst')}
                   className="hover:text-white"
                 >
                   {copiedCode === 'npm_inst' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5 text-slate-400" />}
@@ -603,7 +603,7 @@ import {
   BdsObjectHeader,
   BdsDataTable,
   BdsThemeProvider
-} from '@blueward/design-system';
+} from 'blueward-design-system';
 
 export function MyDashboard() {
   return (

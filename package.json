@@ -1,5 +1,5 @@
 {
-  "name": "@blueward/design-system",
+  "name": "blueward-design-system",
   "version": "1.0.0",
   "description": "Official Enterprise React UI Design System for Blueward (BDS) - Tailored for Dashboards, Observability, and SAP Fiori Workflows",
   "author": "Blueward Team",
