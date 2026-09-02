@@ -59,6 +59,7 @@
   },
   "files": [
     "dist",
+    "mcp",
     "src/tokens",
     "README.md",
     "README_KR.md",
@@ -68,5 +69,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "style": "dist/style.css"
+  "style": "dist/style.css",
+  "bin": {
+    "blueward-mcp": "./mcp/index.js"
+  }
 }
