@@ -13,8 +13,8 @@ export default function BdsSlider({
   return (
     <div className="w-full space-y-1.5 text-xs">
       <div className="flex justify-between items-center font-medium">
-        <span className="text-slate-700 dark:text-slate-300">{label}</span>
-        <span className="font-mono font-bold text-blue-600 dark:text-blue-400">
+        <span className="text-slate-700 dark:text-slate-300 font-semibold">{label}</span>
+        <span className="font-mono font-bold text-[#0066FF] dark:text-[#00C2FF] tabular-nums">
           {value}{unit}
         </span>
       </div>
@@ -26,7 +26,7 @@ export default function BdsSlider({
         value={value}
         onChange={(e) => onChange && onChange(Number(e.target.value))}
         disabled={disabled}
-        className="w-full accent-blue-600 cursor-pointer disabled:opacity-50"
+        className="w-full accent-[#0066FF] cursor-pointer disabled:opacity-50"
       />
     </div>
   );

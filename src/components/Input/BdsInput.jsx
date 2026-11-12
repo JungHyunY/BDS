@@ -1,4 +1,5 @@
 import React from 'react';
+import { cn } from '../../utils/cn';
 
 export default function BdsInput({
   label,
@@ -22,7 +23,7 @@ export default function BdsInput({
       )}
       <div className="relative flex items-center">
         {Icon && (
-          <div className="absolute left-3.5 pointer-events-none text-slate-400">
+          <div className="absolute left-3.5 pointer-events-none text-slate-400 dark:text-slate-500">
             <Icon className="w-4 h-4" />
           </div>
         )}
@@ -32,13 +33,15 @@ export default function BdsInput({
           onChange={onChange}
           placeholder={placeholder}
           disabled={disabled}
-          className={`w-full rounded-xl py-2.5 text-xs font-medium outline-none transition ${
-            Icon ? 'pl-10 pr-3.5' : 'px-3.5'
-          } ${
+          className={cn(
+            'w-full rounded-[var(--bds-radius,10px)] py-2 text-xs font-medium outline-none transition',
+            Icon ? 'pl-9 pr-3.5' : 'px-3.5',
             error
               ? 'bg-rose-50 border border-rose-300 text-rose-900 dark:bg-rose-950/50 dark:border-rose-800 dark:text-rose-100'
-              : 'bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-blue-600 focus:bg-white dark:bg-slate-950 dark:border-slate-800 dark:text-slate-100 dark:placeholder-slate-600 dark:focus:border-blue-500'
-          } ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
+              : 'bg-white border border-slate-300 text-slate-900 placeholder-slate-400 focus:border-[#0066FF] focus:ring-2 focus:ring-[#0066FF]/15 dark:bg-[#060B18] dark:border-[#1C284E] dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-[#00C2FF]',
+            disabled && 'opacity-50 cursor-not-allowed',
+            className
+          )}
           {...props}
         />
       </div>

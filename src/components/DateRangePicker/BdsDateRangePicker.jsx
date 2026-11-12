@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Calendar, ChevronDown, Check, Clock } from 'lucide-react';
+import { Calendar, ChevronDown, Check } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
 /**
@@ -39,17 +39,17 @@ export default function BdsDateRangePicker({
   };
 
   return (
-    <div className={cn("relative inline-block text-xs", className)}>
+    <div className={cn('relative inline-block text-xs', className)}>
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-haspopup="dialog"
         aria-expanded={isOpen}
-        className="flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 dark:border-slate-800 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 hover:border-blue-500 shadow-sm transition"
+        className="flex items-center gap-2 px-3.5 py-2 rounded-[var(--bds-radius,10px)] border border-slate-300 dark:border-[#1C284E] bg-white dark:bg-[#0B132B] text-slate-800 dark:text-slate-100 hover:border-[#0066FF] dark:hover:border-[#00C2FF] shadow-sm transition"
       >
-        <Calendar className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-        <span className="font-mono font-bold">{customStart} ~ {customEnd}</span>
-        <span className="text-[10px] px-2 py-0.5 rounded-full font-semibold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+        <Calendar className="w-4 h-4 text-[#0066FF] dark:text-[#00C2FF]" />
+        <span className="font-mono font-bold tabular-nums">{customStart} ~ {customEnd}</span>
+        <span className="text-[10px] px-2 py-0.5 rounded font-semibold bg-[#EFF6FF] text-[#0066FF] dark:bg-[#0066FF]/20 dark:text-[#00C2FF] border border-[#BFDBFE] dark:border-[#0066FF]/40">
           {activePreset}
         </span>
         <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
@@ -59,11 +59,10 @@ export default function BdsDateRangePicker({
         <div
           role="dialog"
           aria-modal="true"
-          className="absolute left-0 mt-2 z-50 w-80 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xl overflow-hidden p-4 space-y-4 animate-fadeIn"
+          className="absolute right-0 mt-2 z-50 w-80 rounded-[var(--bds-radius,10px)] border border-slate-200 dark:border-[#1C284E] bg-white dark:bg-[#0B132B] shadow-2xl overflow-hidden p-4 space-y-4 animate-fadeIn"
         >
-          {/* Preset Buttons */}
           <div>
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-2">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block mb-2">
               Preset Fiscal Periods
             </span>
             <div className="grid grid-cols-2 gap-1.5">
@@ -73,22 +72,21 @@ export default function BdsDateRangePicker({
                   type="button"
                   onClick={() => handleSelectPreset(p)}
                   className={cn(
-                    "p-2 rounded-lg text-left text-[11px] font-semibold transition flex items-center justify-between",
+                    'p-2 rounded-lg text-left text-[11px] font-semibold transition flex items-center justify-between',
                     activePreset === p.label
-                      ? "bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300 border border-blue-300 dark:border-blue-800"
-                      : "hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300"
+                      ? 'bg-[#EFF6FF] text-[#0066FF] dark:bg-[#0066FF]/20 dark:text-[#00C2FF] border border-[#BFDBFE] dark:border-[#0066FF]/40'
+                      : 'hover:bg-slate-100 dark:hover:bg-[#111C3D] text-slate-700 dark:text-slate-300'
                   )}
                 >
                   <span className="truncate">{p.label}</span>
-                  {activePreset === p.label && <Check className="w-3 h-3 text-blue-600" />}
+                  {activePreset === p.label && <Check className="w-3 h-3 text-[#0066FF] dark:text-[#00C2FF] shrink-0" />}
                 </button>
               ))}
             </div>
           </div>
 
-          {/* Custom Date Inputs */}
-          <div className="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2">
-            <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
+          <div className="pt-2 border-t border-slate-100 dark:border-[#1C284E] space-y-2">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 block">
               Custom Date Range
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -96,33 +94,31 @@ export default function BdsDateRangePicker({
                 type="date"
                 value={customStart}
                 onChange={(e) => setCustomStart(e.target.value)}
-                className="w-full text-xs font-mono p-1.5 rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 outline-none"
+                className="w-full text-xs font-mono p-1.5 rounded-lg border border-slate-300 dark:border-[#1C284E] bg-slate-50 dark:bg-[#060B18] text-slate-800 dark:text-slate-200 outline-none"
               />
               <input
                 type="date"
                 value={customEnd}
                 onChange={(e) => setCustomEnd(e.target.value)}
-                className="w-full text-xs font-mono p-1.5 rounded-lg border border-slate-300 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 outline-none"
+                className="w-full text-xs font-mono p-1.5 rounded-lg border border-slate-300 dark:border-[#1C284E] bg-slate-50 dark:bg-[#060B18] text-slate-800 dark:text-slate-200 outline-none"
               />
             </div>
-          </div>
-
-          {/* Actions */}
-          <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
-            <button
-              type="button"
-              onClick={() => setIsOpen(false)}
-              className="px-3 py-1 rounded-lg border border-slate-300 dark:border-slate-800 text-xs font-semibold hover:bg-slate-100"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              onClick={handleApplyCustom}
-              className="px-3 py-1 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-sm transition"
-            >
-              Apply Range
-            </button>
+            <div className="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setIsOpen(false)}
+                className="px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-500 hover:bg-slate-100 dark:hover:bg-[#111C3D]"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleApplyCustom}
+                className="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0066FF] hover:bg-[#0052CC] text-white transition"
+              >
+                Apply Period
+              </button>
+            </div>
           </div>
         </div>
       )}

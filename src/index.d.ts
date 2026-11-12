@@ -10,23 +10,34 @@ export declare function cn(...inputs: any[]): string;
 
 // Core UI Props & Components
 export interface BdsButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'pill' | 'marker';
   size?: 'sm' | 'md' | 'lg';
+  shape?: 'default' | 'pill';
   icon?: React.ComponentType<{ className?: string }>;
   loading?: boolean;
 }
 export declare const BdsButton: React.FC<BdsButtonProps>;
 
 export interface BdsBadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
-  variant?: 'primary' | 'success' | 'warning' | 'error' | 'neutral';
+  variant?: 'brand' | 'forward' | 'success' | 'warning' | 'danger' | 'neutral' | 'marker';
   size?: 'sm' | 'md';
+  icon?: React.ComponentType<{ className?: string }>;
   dot?: boolean;
 }
 export declare const BdsBadge: React.FC<BdsBadgeProps>;
 
 export interface BdsCardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'flat' | 'raised' | 'bordered';
+  variant?: 'default' | 'flat' | 'raised' | 'bordered' | 'tactile';
+  topAccent?: 'primary' | 'electric' | 'marker' | 'success' | 'warning' | 'danger';
+  tag?: string;
   hoverable?: boolean;
+  title?: React.ReactNode;
+  subtitle?: React.ReactNode;
+  icon?: React.ComponentType<{ className?: string }>;
+  badge?: React.ReactNode;
+  action?: React.ReactNode;
+  headerClassName?: string;
+  bodyClassName?: string;
 }
 export declare const BdsCard: React.FC<BdsCardProps>;
 
@@ -93,16 +104,21 @@ export declare const BdsObjectHeader: React.FC<BdsObjectHeaderProps>;
 
 export interface BdsDataTableColumn {
   key: string;
-  title: string;
+  title?: string;
+  label?: string;
   sortable?: boolean;
   width?: string;
+  mono?: boolean;
   align?: 'left' | 'center' | 'right';
+  render?: (value: any, row: Record<string, any>) => React.ReactNode;
 }
 export interface BdsDataTableProps {
   columns: BdsDataTableColumn[];
   data: Record<string, any>[];
   selectable?: boolean;
   onSelectRow?: (selectedIds: string[]) => void;
+  onSelectionChange?: (selectedIds: string[]) => void;
+  onRowClick?: (row: Record<string, any>) => void;
   pageSize?: number;
   className?: string;
 }
@@ -111,9 +127,10 @@ export declare const BdsDataTable: React.FC<BdsDataTableProps>;
 export interface BdsProcessStep {
   id: string | number;
   title: string;
+  docNo?: string;
   actor?: string;
   timestamp?: string;
-  status: 'completed' | 'in_progress' | 'pending' | 'rejected';
+  status: 'completed' | 'in_progress' | 'current' | 'pending' | 'upcoming' | 'rejected' | 'error';
   message?: string;
 }
 export interface BdsProcessTimelineProps {
@@ -123,9 +140,22 @@ export interface BdsProcessTimelineProps {
 }
 export declare const BdsProcessTimeline: React.FC<BdsProcessTimelineProps>;
 
+export interface BdsFilterField {
+  key: string;
+  label: string;
+  type?: 'text' | 'select';
+  defaultValue?: string;
+  placeholder?: string;
+  badge?: string;
+  options?: Array<{ value: string; label: string } | string>;
+}
+
 export interface BdsFilterBarProps {
+  title?: string;
+  fields?: BdsFilterField[];
+  initialValues?: Record<string, any>;
   onSearch?: (filters: Record<string, any>) => void;
-  onReset?: () => void;
+  onReset?: (filters?: Record<string, any>) => void;
   className?: string;
 }
 export declare const BdsFilterBar: React.FC<BdsFilterBarProps>;
@@ -243,3 +273,189 @@ export declare const useBdsTheme: () => {
   borderRadius: string;
   setBorderRadius: (r: string) => void;
 };
+
+// ==========================================
+// BDS v1.2 Grid Layout System
+// ==========================================
+export type BdsGridCols = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12;
+export type BdsGridGap = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+
+export interface BdsGridProps extends React.HTMLAttributes<HTMLDivElement> {
+  children?: React.ReactNode;
+  cols?: BdsGridCols;
+  colsSm?: 1 | 2 | 3 | 4 | 6 | 12;
+  colsMd?: 1 | 2 | 3 | 4 | 6 | 12;
+  colsLg?: 1 | 2 | 3 | 4 | 6 | 12;
+  colsXl?: 1 | 2 | 3 | 4 | 5 | 6 | 12;
+  gap?: BdsGridGap;
+  autoFit?: boolean;
+  minColWidth?: string;
+  className?: string;
+}
+export declare const BdsGrid: React.FC<BdsGridProps>;
+
+export type BdsGridColSpan = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 'full';
+
+export interface BdsGridColProps extends React.HTMLAttributes<HTMLDivElement> {
+  children?: React.ReactNode;
+  span?: BdsGridColSpan;
+  spanSm?: 1 | 2 | 3 | 4 | 6 | 12 | 'full';
+  spanMd?: 1 | 2 | 3 | 4 | 6 | 12 | 'full';
+  spanLg?: 1 | 2 | 3 | 4 | 6 | 12 | 'full';
+  spanXl?: 1 | 2 | 3 | 4 | 6 | 12 | 'full';
+  className?: string;
+}
+export declare const BdsGridCol: React.FC<BdsGridColProps>;
+
+// ==========================================
+// BDS v1.2 Observability & Monitoring Suite
+// ==========================================
+export type BdsBeaconStatus = 'online' | 'warning' | 'critical' | 'busy' | 'maintenance' | 'offline';
+export type BdsBeaconSize = 'sm' | 'md' | 'lg';
+export type BdsBeaconVariant = 'badge' | 'inline' | 'dot-only';
+
+export interface BdsStatusBeaconProps {
+  status?: BdsBeaconStatus;
+  label?: string;
+  pulse?: boolean;
+  size?: BdsBeaconSize;
+  metric?: string | number;
+  variant?: BdsBeaconVariant;
+  className?: string;
+}
+export declare const BdsStatusBeacon: React.FC<BdsStatusBeaconProps>;
+
+export interface BdsMetricGaugeProps {
+  label?: string;
+  value?: number;
+  min?: number;
+  max?: number;
+  unit?: string;
+  thresholds?: { warning: number; critical: number };
+  variant?: 'circular' | 'linear';
+  size?: number;
+  subtext?: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  className?: string;
+}
+export declare const BdsMetricGauge: React.FC<BdsMetricGaugeProps>;
+
+export interface BdsNodeMonitorCardProps {
+  nodeId?: string;
+  nodeName?: string;
+  status?: BdsBeaconStatus;
+  latency?: number;
+  uptime?: string;
+  cpu?: number;
+  memory?: number;
+  throughput?: string;
+  lastChecked?: string;
+  onAction?: () => void;
+  actionLabel?: string;
+  className?: string;
+}
+export declare const BdsNodeMonitorCard: React.FC<BdsNodeMonitorCardProps>;
+
+export interface BdsLogEntry {
+  id?: string | number;
+  timestamp: string;
+  level: 'INFO' | 'WARN' | 'ERROR' | 'DEBUG';
+  source?: string;
+  message: string;
+}
+
+export interface BdsLogConsoleProps {
+  title?: string;
+  logs?: BdsLogEntry[];
+  maxHeight?: string;
+  showSearch?: boolean;
+  showLevelFilter?: boolean;
+  autoScroll?: boolean;
+  onClear?: () => void;
+  className?: string;
+}
+export declare const BdsLogConsole: React.FC<BdsLogConsoleProps>;
+
+export type BdsIncidentSeverity = 'critical' | 'warning' | 'info' | 'success';
+
+export interface BdsIncidentBannerProps {
+  severity?: BdsIncidentSeverity;
+  title?: string;
+  message?: string;
+  timestamp?: string;
+  actionText?: string;
+  onAction?: () => void;
+  onDismiss?: () => void;
+  className?: string;
+}
+export declare const BdsIncidentBanner: React.FC<BdsIncidentBannerProps>;
+
+// ==========================================
+// BDS v2.0 Clean Core, AI RCA & Workspace Suite
+// ==========================================
+export interface BdsDiffLine {
+  line: number;
+  type: 'context' | 'removed' | 'added';
+  code: string;
+}
+
+export interface BdsCodeDiffProps {
+  title?: string;
+  language?: string;
+  equivalenceScore?: string;
+  metrics?: Array<{ label: string; value: string }>;
+  legacyLines?: BdsDiffLine[];
+  modernLines?: BdsDiffLine[];
+  defaultView?: 'split' | 'unified';
+  onApply?: () => void;
+  applyLabel?: string;
+  className?: string;
+}
+export declare const BdsCodeDiff: React.FC<BdsCodeDiffProps>;
+
+export interface BdsRcaEvidenceItem {
+  step: string;
+  layer: string;
+  detail: string;
+  status: 'critical' | 'warning' | 'resolved';
+}
+
+export interface BdsRcaDrawerProps {
+  mode?: 'inline' | 'drawer';
+  isOpen?: boolean;
+  onClose?: () => void;
+  incidentId?: string;
+  title?: string;
+  targetObject?: string;
+  confidence?: number;
+  engineMode?: string;
+  summary?: string;
+  evidenceChain?: BdsRcaEvidenceItem[];
+  onPrimaryAction?: () => void;
+  primaryActionLabel?: string;
+  className?: string;
+}
+export declare const BdsRcaDrawer: React.FC<BdsRcaDrawerProps>;
+
+export interface BdsAppShellNavItem {
+  id: string;
+  label: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  badge?: string | null;
+}
+
+export interface BdsAppShellProps {
+  appName?: string;
+  appSubtitle?: string;
+  environment?: string;
+  systemStatus?: BdsBeaconStatus;
+  navItems?: BdsAppShellNavItem[];
+  activeNavId?: string;
+  onNavChange?: (navId: string) => void;
+  onCommandTrigger?: () => void;
+  headerActions?: React.ReactNode;
+  children?: React.ReactNode;
+  className?: string;
+}
+export declare const BdsAppShell: React.FC<BdsAppShellProps>;
+

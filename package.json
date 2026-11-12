@@ -1,7 +1,7 @@
 {
   "name": "blueward-design-system",
-  "version": "1.0.2",
-  "description": "Official Enterprise React UI Design System for Blueward (BDS) - Tailored for Dashboards, Observability, and SAP Fiori Workflows",
+  "version": "2.0.0",
+  "description": "Official Enterprise React UI Design System for Blueward (BDS v2.0) - SAP Clean Core Studio, Sentinel AIOps Observability, Fiori Enterprise UX, and Unslop Craft Standards",
   "author": "Blueward Team",
   "license": "MIT",
   "main": "dist/index.cjs",
@@ -16,6 +16,7 @@
     },
     "./style.css": "./dist/style.css",
     "./tokens.css": "./dist/tokens.css",
+    "./dist/tokens.css": "./dist/tokens.css",
     "./preset": "./tailwind.preset.cjs",
     "./tokens": {
       "types": "./src/index.d.ts",
@@ -29,6 +30,9 @@
     "enterprise",
     "sap-fiori",
     "dashboard",
+    "observability",
+    "monitoring",
+    "grid",
     "components",
     "typescript",
     "ui-kit"

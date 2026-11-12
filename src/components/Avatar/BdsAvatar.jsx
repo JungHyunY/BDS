@@ -27,13 +27,13 @@ export default function BdsAvatar({
   const getStatusColor = (st) => {
     switch (st) {
       case 'online':
-        return 'bg-emerald-500 ring-2 ring-white dark:ring-slate-900';
+        return 'bg-emerald-500 ring-2 ring-white dark:ring-[#0B132B]';
       case 'busy':
-        return 'bg-rose-500 ring-2 ring-white dark:ring-slate-900';
+        return 'bg-rose-500 ring-2 ring-white dark:ring-[#0B132B]';
       case 'away':
-        return 'bg-amber-500 ring-2 ring-white dark:ring-slate-900';
+        return 'bg-amber-500 ring-2 ring-white dark:ring-[#0B132B]';
       default:
-        return 'bg-slate-400 ring-2 ring-white dark:ring-slate-900';
+        return 'bg-slate-400 ring-2 ring-white dark:ring-[#0B132B]';
     }
   };
 
@@ -43,10 +43,10 @@ export default function BdsAvatar({
         <img
           src={src}
           alt={name}
-          className={`rounded-full object-cover border border-slate-200 dark:border-slate-800 ${sizeStyles[size]}`}
+          className={`rounded-full object-cover border border-slate-200 dark:border-[#1C284E] ${sizeStyles[size]}`}
         />
       ) : (
-        <div className={`rounded-full bg-gradient-to-tr from-blue-600 to-cyan-500 text-white font-bold flex items-center justify-center shadow-sm ${sizeStyles[size]}`}>
+        <div className={`rounded-full bg-[#0066FF] dark:bg-[#111C3D] border border-[#0052CC] dark:border-[#00C2FF]/40 text-white dark:text-[#00C2FF] font-mono font-bold flex items-center justify-center shadow-sm ${sizeStyles[size]}`}>
           {getInitials(name)}
         </div>
       )}
@@ -65,10 +65,10 @@ export function BdsAvatarGroup({ avatars = [], max = 4, size = 'md', className =
   return (
     <div className={`flex items-center -space-x-2 overflow-hidden ${className}`}>
       {visible.map((av, idx) => (
-        <BdsAvatar key={idx} {...av} size={size} className="ring-2 ring-white dark:ring-slate-900" />
+        <BdsAvatar key={idx} {...av} size={size} className="ring-2 ring-white dark:ring-[#0B132B]" />
       ))}
       {remaining > 0 && (
-        <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center ring-2 ring-white dark:ring-slate-900 shadow-sm">
+        <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-[#111C3D] border border-slate-200 dark:border-[#1C284E] text-slate-600 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center ring-2 ring-white dark:ring-[#0B132B] shadow-sm tabular-nums">
           +{remaining}
         </div>
       )}

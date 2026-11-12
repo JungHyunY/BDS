@@ -1,19 +1,22 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
 const BdsThemeContext = createContext({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
-  primaryColor: '#2563EB',
+  primaryColor: '#0066FF',
   setPrimaryColor: () => {},
-  borderRadius: '12px',
+  borderRadius: '10px',
   setBorderRadius: () => {}
 });
 
+/**
+ * BdsThemeProvider (Enterprise Global Theme & Brand Token Provider)
+ */
 export function BdsThemeProvider({
   children,
-  defaultTheme = 'light',
-  defaultPrimaryColor = '#2563EB',
-  defaultBorderRadius = '12px'
+  defaultTheme = 'dark',
+  defaultPrimaryColor = '#0066FF',
+  defaultBorderRadius = '10px'
 }) {
   const [theme, setTheme] = useState(defaultTheme);
   const [primaryColor, setPrimaryColor] = useState(defaultPrimaryColor);
@@ -30,7 +33,9 @@ export function BdsThemeProvider({
     root.style.setProperty('--bds-radius', borderRadius);
   }, [theme, primaryColor, borderRadius]);
 
-  const toggleTheme = () => setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   return (
     <BdsThemeContext.Provider
@@ -43,7 +48,9 @@ export function BdsThemeProvider({
         setBorderRadius
       }}
     >
-      {children}
+      <div className={theme === 'dark' ? 'dark' : ''}>
+        {children}
+      </div>
     </BdsThemeContext.Provider>
   );
 }

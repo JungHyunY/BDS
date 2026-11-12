@@ -1,37 +1,60 @@
 @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
-@import url("https://cdn.jsdelivr.net/gh/sun-typeface/SUIT/fonts/variable/woff2/SUIT-Variable.css");
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, "Helvetica Neue", "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-  font-feature-settings: "tnum" 1, "cv05" 1, "cv08" 1;
-  letter-spacing: -0.015em;
+@layer base {
+  :root {
+    --bds-primary: #0066FF;
+    --bds-primary-hover: #0052CC;
+    --bds-electric: #00C2FF;
+    --bds-marker: #FF6F1E;
+    --bds-radius: 10px;
+    --bds-bg-canvas: #F8FAFC;
+    --bds-bg-surface: #FFFFFF;
+    --bds-bg-elevated: #F1F5F9;
+    --bds-border: #E2E8F0;
+    --bds-text-primary: #0F172A;
+    --bds-text-secondary: #475569;
+
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark {
+    --bds-bg-canvas: #060B18;
+    --bds-bg-surface: #0B132B;
+    --bds-bg-elevated: #111C3D;
+    --bds-border: #1C284E;
+    --bds-text-primary: #F8FAFC;
+    --bds-text-secondary: #94A3B8;
+  }
+
+  body {
+    @apply bg-[#F8FAFC] text-slate-900 dark:bg-[#060B18] dark:text-slate-100 antialiased selection:bg-[#0066FF]/20 selection:text-[#0066FF] dark:selection:bg-[#00C2FF]/20 dark:selection:text-[#00C2FF];
+  }
+
+  code, pre, .font-mono, .tnum {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
 }
 
-.font-pretendard {
-  font-family: "Pretendard", -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif !important;
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-.font-suit {
-  font-family: "SUIT Variable", "SUIT", -apple-system, sans-serif !important;
-}
-
-.font-ibm {
-  font-family: "IBM Plex Sans KR", sans-serif !important;
-}
-
-.font-noto {
-  font-family: "Noto Sans KR", sans-serif !important;
-}
-
-.font-mono {
-  font-family: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, Courier, monospace !important;
-  font-feature-settings: "tnum" 1, "zero" 1;
+.animate-fadeIn {
+  animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }

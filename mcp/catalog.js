@@ -1,19 +1,21 @@
 export const BDS_CATALOG = {
-  version: "1.0.0",
+  version: "2.0.0",
   packageName: "blueward-design-system",
   tokens: {
     colors: {
-      primary: { hex: "#0066FF", name: "Blueward Core Blue", tailwind: "bg-blue-600 / bg-bds-primary" },
-      electric: { hex: "#00C2FF", name: "Forward Electric Cyan", tailwind: "bg-cyan-500 / text-cyan-400" },
-      sapphireDark: { hex: "#0B132B", name: "Deep Sapphire Surface", tailwind: "bg-slate-900 / dark:bg-slate-900" },
-      canvasDark: { hex: "#060B18", name: "Void Dark Canvas", tailwind: "dark:bg-slate-950" },
+      primary: { hex: "#0066FF", name: "Blueward Core Blue", tailwind: "bg-[#0066FF] / bg-bds-primary" },
+      electric: { hex: "#00C2FF", name: "Forward Electric Cyan", tailwind: "bg-[#00C2FF] / text-[#00C2FF]" },
+      sapphireDark: { hex: "#0B132B", name: "Deep Sapphire Surface", tailwind: "dark:bg-[#0B132B]" },
+      sapphireBorder: { hex: "#1C284E", name: "Sapphire Hairline Border", tailwind: "dark:border-[#1C284E]" },
+      canvasDark: { hex: "#060B18", name: "Void Sapphire Canvas", tailwind: "dark:bg-[#060B18]" },
+      markerOrange: { hex: "#FF6F1E", name: "Tactile Marker Orange", tailwind: "bg-[#FF6F1E]" },
       lightSurface: { hex: "#FFFFFF", name: "Pure White Card", tailwind: "bg-white" }
     },
     typography: {
-      sans: '"Pretendard", -apple-system, BlinkMacSystemFont, sans-serif',
+      sans: '"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif',
       mono: '"JetBrains Mono", Consolas, monospace'
     },
-    radius: "12px"
+    radius: "10px"
   },
   components: {
     BdsStatCard: {
@@ -166,13 +168,54 @@ export const BDS_CATALOG = {
     },
     BdsButton: {
       category: "Core UI",
-      description: "기본 액션 버튼. primary, secondary, outline, ghost, danger 스타일과 로딩 상태를 지원합니다.",
+      description: "기본 액션 버튼. primary(#0066FF), electric(#00C2FF), secondary, outline, ghost, danger, pill, marker 스타일과 로딩 상태를 지원합니다.",
       props: {
-        variant: { type: "'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'", default: "'primary'" },
+        variant: { type: "'primary' | 'electric' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'pill' | 'marker'", default: "'primary'" },
         size: { type: "'sm' | 'md' | 'lg'", default: "'md'" },
         loading: { type: "boolean" }
       },
       example: `<BdsButton variant="primary" size="md">저장하기</BdsButton>`
+    },
+    BdsCodeDiff: {
+      category: "Clean Core & AI Suite",
+      description: "SAP Clean Core 및 ABAP 7.40+ 코드 현대화 비교 뷰어. 레거시 CBO 코드(AS-IS)와 Clean ABAP 코드(TO-BE)를 Split/Unified 모드로 비교하고 AST 등가성 검증 배지를 표시합니다.",
+      props: {
+        title: { type: "string" },
+        language: { type: "string" },
+        equivalenceScore: { type: "string" },
+        legacyLines: { type: "Array<{ line: number, type: 'context'|'removed', code: string }>" },
+        modernLines: { type: "Array<{ line: number, type: 'context'|'added', code: string }>" },
+        defaultView: { type: "'split' | 'unified'", default: "'split'" },
+        onApply: { type: "() => void" }
+      },
+      example: `<BdsCodeDiff title="ZMM_PO_CONFIRM · Clean ABAP 7.40+" equivalenceScore="100% AST Verified" />`
+    },
+    BdsRcaDrawer: {
+      category: "Clean Core & AI Suite",
+      description: "AI 근본 원인 진단(Root Cause Analysis) 카드 및 슬라이드오버 드로어. SAP BAPI/CBO 타임아웃 또는 인프라 장애의 인과관계 추적 체인과 원클릭 스튜디오 전이를 지원합니다.",
+      props: {
+        mode: { type: "'inline' | 'drawer'", default: "'inline'" },
+        isOpen: { type: "boolean", default: "true" },
+        incidentId: { type: "string" },
+        title: { type: "string" },
+        targetObject: { type: "string" },
+        confidence: { type: "number" },
+        evidenceChain: { type: "Array<{ step: string, layer: string, detail: string, status: 'critical'|'warning'|'resolved' }>" },
+        onPrimaryAction: { type: "() => void" }
+      },
+      example: `<BdsRcaDrawer mode="inline" incidentId="RCA-2026-SAP-089" confidence={98.4} />`
+    },
+    BdsAppShell: {
+      category: "Clean Core & AI Suite",
+      description: "Blueward 엔터프라이즈 표준 워크스페이스 셸. Sapphire Dark(#0B132B) 좌측 내비게이션 사이드바, 실시간 상태 비콘, 커맨드 헤더(Ctrl+K)를 제공합니다.",
+      props: {
+        appName: { type: "string" },
+        environment: { type: "string" },
+        systemStatus: { type: "'online' | 'warning' | 'critical'" },
+        activeNavId: { type: "string" },
+        onNavChange: { type: "(id: string) => void" }
+      },
+      example: `<BdsAppShell appName="BLUEWARD ENTERPRISE" environment="PRD-S4HANA-01"><YourContent /></BdsAppShell>`
     }
   },
   templates: {

@@ -1,22 +1,23 @@
 import React from 'react';
+import { FileText, CheckCircle2, AlertTriangle, Clock } from 'lucide-react';
 
 /**
- * BdsObjectHeader (SAP Fiori Style Object Header)
- * Displays essential business object header info: title, status, key attributes, and KPI counters.
+ * BdsObjectHeader (SAP Fiori 3.0 Object Page Header)
  */
 export function BdsObjectHeader({
-  title = 'PO-2026-08892',
-  subtitle = 'Global Supply Chain Purchase Order',
-  status = { label: 'Approved', variant: 'success' },
+  title = 'PO-2026-SAP-8892',
+  subtitle = 'Enterprise Cloud Infrastructure & AI GPU Cluster Supply Contract',
+  status = { label: 'Approved & Posted', variant: 'success' },
   attributes = [
-    { label: 'Vendor', value: 'Blueward Tech Co., Ltd.' },
-    { label: 'Created By', value: 'Sarah Jenkins (Procurement)' },
-    { label: 'Posting Date', value: '2026-09-02' },
-    { label: 'Payment Terms', value: 'Net 30 Days' }
+    { label: 'Company Code', value: '1000 (Blueward HQ)' },
+    { label: 'Vendor', value: '104920 (NVIDIA Enterprise)' },
+    { label: 'Purchasing Group', value: 'PG-01 (Cloud Infra)' },
+    { label: 'Created By', value: 'J.H. Yoon (SAP Architect)' }
   ],
   kpis = [
-    { label: 'Total Value', value: '₩ 42,500,000', change: '+12.5%', isPositive: true },
-    { label: 'Delivered Qty', value: '92.4%', subtext: '462 / 500 EA' }
+    { label: 'Net Order Value', value: '$1,420,000.00', change: '+12.4%', isPositive: true },
+    { label: 'Tax Amount (10%)', value: '$142,000.00', subtext: 'Tax Code: V0' },
+    { label: 'Delivery Progress', value: '85.0%', subtext: '17 of 20 Nodes Delivered' }
   ],
   actions,
   className = ''
@@ -24,70 +25,78 @@ export function BdsObjectHeader({
   const getStatusBadge = (variant) => {
     switch (variant) {
       case 'success':
-        return 'bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-800';
+        return 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/70';
       case 'warning':
-        return 'bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-800';
+        return 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/70';
       case 'error':
-        return 'bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-950 dark:text-rose-300 dark:border-rose-800';
+        return 'bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/70';
       default:
-        return 'bg-blue-50 text-blue-700 border-blue-300 dark:bg-blue-950 dark:text-blue-300 dark:border-blue-800';
+        return 'bg-[#EFF6FF] text-[#0066FF] border-[#BFDBFE] dark:bg-[#0066FF]/15 dark:text-[#00C2FF] dark:border-[#0066FF]/35';
     }
   };
 
   return (
-    <div className={`p-6 rounded-2xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 shadow-sm transition-all ${className}`}>
-      {/* Top Bar: Title & Actions */}
-      <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
-        <div>
-          <div className="flex items-center gap-3">
-            <h2 className="text-xl font-extrabold text-slate-900 dark:text-white tracking-tight font-sans">
-              {title}
-            </h2>
-            {status && (
-              <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${getStatusBadge(status.variant)}`}>
-                {status.label}
-              </span>
-            )}
+    <div className={`rounded-[var(--bds-radius,10px)] border border-slate-200 dark:border-[#1C284E] bg-white dark:bg-[#0B132B] shadow-bds-card overflow-hidden border-t-2 border-t-[#0066FF] ${className}`}>
+      {/* Top Bar */}
+      <div className="p-6 border-b border-slate-100 dark:border-[#1C284E] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div className="flex items-start gap-4">
+          <div className="w-12 h-12 rounded-xl bg-[#0066FF] text-white flex items-center justify-center shadow-sm shrink-0">
+            <FileText className="w-6 h-6" />
           </div>
-          {subtitle && (
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-medium">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h2 className="text-xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white tabular-nums">
+                {title}
+              </h2>
+              {status && (
+                <span className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs font-bold border ${getStatusBadge(status.variant)}`}>
+                  {status.variant === 'success' && <CheckCircle2 className="w-3.5 h-3.5" />}
+                  {status.variant === 'warning' && <Clock className="w-3.5 h-3.5" />}
+                  {status.variant === 'error' && <AlertTriangle className="w-3.5 h-3.5" />}
+                  {status.label}
+                </span>
+              )}
+            </div>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
               {subtitle}
             </p>
-          )}
+          </div>
         </div>
 
-        {actions && <div className="flex items-center gap-2">{actions}</div>}
+        {actions && (
+          <div className="flex flex-wrap items-center gap-2">
+            {actions}
+          </div>
+        )}
       </div>
 
-      {/* Middle & Bottom: Key Attributes + KPI Cards */}
-      <div className="grid grid-cols-12 gap-6 pt-5">
-        {/* Attributes Grid (8 cols) */}
-        <div className="col-span-8 grid grid-cols-2 gap-y-3.5 gap-x-6">
+      {/* Bottom Facets: Master Attributes & KPIs */}
+      <div className="p-6 bg-slate-50/50 dark:bg-[#060B18]/60 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
           {attributes.map((attr, idx) => (
-            <div key={idx} className="flex flex-col">
-              <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+            <div key={idx} className="space-y-1">
+              <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">
                 {attr.label}
               </span>
-              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 mt-0.5 font-sans">
+              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono block truncate tabular-nums">
                 {attr.value}
               </span>
             </div>
           ))}
         </div>
 
-        {/* KPIs (4 cols) */}
-        <div className="col-span-4 flex items-center justify-end gap-3 border-l border-slate-100 dark:border-slate-800 pl-6">
+        <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 lg:pt-0 border-t lg:border-t-0 lg:border-l border-slate-200 dark:border-[#1C284E] lg:pl-6">
           {kpis.map((kpi, idx) => (
-            <div key={idx} className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/80 dark:border-slate-800 text-right min-w-[120px]">
-              <span className="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">
+            <div key={idx} className="space-y-0.5">
+              <span className="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">
                 {kpi.label}
               </span>
-              <span className="text-base font-extrabold text-slate-900 dark:text-white font-mono block mt-0.5">
+              <div className="text-base font-extrabold font-mono text-[#0066FF] dark:text-[#00C2FF] tracking-tight tabular-nums">
                 {kpi.value}
-              </span>
+              </div>
               {kpi.change && (
-                <span className={`text-[10px] font-bold font-mono ${kpi.isPositive ? 'text-emerald-600' : 'text-rose-600'}`}>
-                  {kpi.change}
+                <span className={`text-[10px] font-bold font-mono tabular-nums ${kpi.isPositive ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400'}`}>
+                  {kpi.change} vs Budget
                 </span>
               )}
               {kpi.subtext && (
