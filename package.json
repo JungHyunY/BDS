@@ -77,8 +77,8 @@
   },
   "style": "dist/style.css",
   "bin": {
-    "bds": "./bin/bds.js",
-    "blueward-mcp": "./mcp/index.js"
+    "bds": "bin/bds.js",
+    "blueward-mcp": "mcp/index.js"
   },
   "repository": {
     "type": "git",
