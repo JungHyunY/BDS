@@ -16,8 +16,14 @@
     --bds-bg-surface: #FFFFFF;
     --bds-bg-elevated: #F1F5F9;
     --bds-border: #E2E8F0;
+    --bds-border-strong: #CBD5E1;
     --bds-text-primary: #0F172A;
     --bds-text-secondary: #475569;
+    --bds-text-muted: #64748B;
+    --bds-status-success: #10B981;
+    --bds-status-warning: #F59E0B;
+    --bds-status-danger: #F43F5E;
+    --bds-status-info: #00C2FF;
 
     font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
@@ -30,8 +36,14 @@
     --bds-bg-surface: #0B132B;
     --bds-bg-elevated: #111C3D;
     --bds-border: #1C284E;
+    --bds-border-strong: #263563;
     --bds-text-primary: #F8FAFC;
     --bds-text-secondary: #94A3B8;
+    --bds-text-muted: #64748B;
+    --bds-status-success: #10B981;
+    --bds-status-warning: #F59E0B;
+    --bds-status-danger: #F43F5E;
+    --bds-status-info: #00C2FF;
   }
 
   body {
@@ -57,4 +69,23 @@
 
 .animate-fadeIn {
   animation: fadeIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Astryx Radar Scanline Sweep Animation */
+@keyframes bdsRadarSweep {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0.1;
+  }
+}
+
+.animate-bds-radar {
+  animation: bdsRadarSweep 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }

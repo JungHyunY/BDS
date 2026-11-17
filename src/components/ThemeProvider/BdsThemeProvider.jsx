@@ -1,7 +1,9 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { applyTheme, getActiveTheme } from '../../tokens/bdsThemeEngine';
 
 const BdsThemeContext = createContext({
-  theme: 'dark',
+  theme: 'sapphireOps',
+  setTheme: () => {},
   toggleTheme: () => {},
   primaryColor: '#0066FF',
   setPrimaryColor: () => {},
@@ -10,11 +12,11 @@ const BdsThemeContext = createContext({
 });
 
 /**
- * BdsThemeProvider (Enterprise Global Theme & Brand Token Provider)
+ * BdsThemeProvider (Enterprise Global Theme & Astryx Cascade Provider)
  */
 export function BdsThemeProvider({
   children,
-  defaultTheme = 'dark',
+  defaultTheme = 'sapphireOps',
   defaultPrimaryColor = '#0066FF',
   defaultBorderRadius = '10px'
 }) {
@@ -23,24 +25,25 @@ export function BdsThemeProvider({
   const [borderRadius, setBorderRadius] = useState(defaultBorderRadius);
 
   useEffect(() => {
-    const root = document.documentElement;
-    if (theme === 'dark') {
-      root.classList.add('dark');
-    } else {
-      root.classList.remove('dark');
+    // Apply theme via zero-rerender CSS custom properties
+    applyTheme(theme);
+    if (primaryColor) {
+      document.documentElement.style.setProperty('--bds-primary', primaryColor);
     }
-    root.style.setProperty('--bds-primary', primaryColor);
-    root.style.setProperty('--bds-radius', borderRadius);
+    if (borderRadius) {
+      document.documentElement.style.setProperty('--bds-radius', borderRadius);
+    }
   }, [theme, primaryColor, borderRadius]);
 
   const toggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+    setTheme((prev) => (prev === 'sapphireOps' ? 'sentinelCyber' : 'sapphireOps'));
   };
 
   return (
     <BdsThemeContext.Provider
       value={{
         theme,
+        setTheme,
         toggleTheme,
         primaryColor,
         setPrimaryColor,
@@ -48,7 +51,7 @@ export function BdsThemeProvider({
         setBorderRadius
       }}
     >
-      <div className={theme === 'dark' ? 'dark' : ''}>
+      <div className="bds-theme-root">
         {children}
       </div>
     </BdsThemeContext.Provider>

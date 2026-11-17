@@ -1,5 +1,8 @@
+/**
+ * Blueward Design System (BDS v2.1) - Component & Token Catalog (Astryx-Ready)
+ */
 export const BDS_CATALOG = {
-  version: "2.0.0",
+  version: "2.1.0",
   packageName: "blueward-design-system",
   tokens: {
     colors: {
@@ -15,207 +18,352 @@ export const BDS_CATALOG = {
       sans: '"Pretendard Variable", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif',
       mono: '"JetBrains Mono", Consolas, monospace'
     },
-    radius: "10px"
+    radius: "10px",
+    themes: ["sapphireOps", "sentinelCyber", "sapHorizon", "darkVoid"]
   },
   components: {
-    BdsStatCard: {
-      category: "Dashboard Suite",
-      description: "KPI 메트릭 카드. 숫자 지표, 전일 대비 증감률 칩(+24.8%), 아이콘, 미니 스파크라인 바 차트, 진행률 바를 내장합니다.",
+    // 1. Astryx Tactical Primitives
+    BdsSplitPane: {
+      category: "Tactical Primitives",
+      description: "SOC 관제 다중 분할 뷰어 (Astryx Primitive). 패킷 덤프 vs 디코더, SAP 페이로드 vs Clean Core 코드 비교를 위한 드래그 리사이즈 및 패널 접기 지원.",
       props: {
-        title: { type: "string", required: true, desc: "카드 상단 제목 (예: 총 수집 로그)" },
-        value: { type: "string | number", required: true, desc: "메인 지표 값 (예: 1,428,900)" },
-        change: { type: "string", desc: "증감률 텍스트 (예: +24.8%)" },
-        changeType: { type: "'increase' | 'decrease' | 'neutral'", default: "'neutral'" },
-        changePeriod: { type: "string", desc: "비교 기간 설명 (예: vs 전일 대비)" },
-        icon: { type: "React.ComponentType", desc: "Lucide 아이콘 컴포넌트 (예: Database, DollarSign, Cpu)" },
-        iconColor: { type: "'blue' | 'emerald' | 'amber' | 'purple' | 'rose'", default: "'blue'" },
-        sparklineData: { type: "number[]", desc: "미니 꺾은선 차트 데이터 배열 (예: [30, 45, 50, 70, 65, 85, 90, 110])" },
-        progress: { type: "number", desc: "0~100 사이의 진행률 게이지" }
+        direction: { type: "'horizontal' | 'vertical'", default: "'horizontal'", desc: "분할 방향" },
+        initialSplit: { type: "number", default: "50", desc: "초기 분할 비율 (0~100)" },
+        minSize: { type: "number", default: "15", desc: "최소 패널 비율 (%)" },
+        leftPane: { type: "React.ReactNode", required: true, desc: "좌측(또는 상단) 패널 컨텐츠" },
+        rightPane: { type: "React.ReactNode", required: true, desc: "우측(또는 하단) 패널 컨텐츠" },
+        className: { type: "string", desc: "추가 컨테이너 클래스" }
       },
-      example: `<BdsStatCard
-  title="총 로그 수집량"
-  value="1,428,900"
-  change="+24.8%"
-  changeType="increase"
-  changePeriod="vs 전일 대비"
-  icon={Database}
-  iconColor="blue"
-  sparklineData={[30, 45, 50, 70, 65, 85, 90, 110]}
+      example: `<BdsSplitPane
+  direction="horizontal"
+  initialSplit={60}
+  leftPane={<BdsLogConsole title="Syslog / PCAP Stream" />}
+  rightPane={<BdsCodeDiff title="Clean Core AST Inspector" />}
 />`
     },
-    BdsDateRangePicker: {
-      category: "Enterprise Suite",
-      description: "회계 및 AIOps 관제 기간 선택기. 오늘, 어제, 최근 7일, 당월(Month to Date), 3분기(Q3), 연간 누적(YTD) 프리셋을 지원합니다.",
+    BdsRadarSkeleton: {
+      category: "Tactical Primitives",
+      description: "레이더 스캔라인 빔 애니메이션 스켈레톤 (Astryx Primitive). 고밀도 텔레메트리 로딩 및 SOC 관제 화면의 감속 로더.",
       props: {
-        startDate: { type: "string", desc: "시작일 (YYYY-MM-DD)" },
-        endDate: { type: "string", desc: "종료일 (YYYY-MM-DD)" },
-        onChange: { type: "(startDate: string, endDate: string) => void", desc: "기간 변경 콜백" }
+        width: { type: "string | number", default: "'100%'", desc: "너비" },
+        height: { type: "string | number", default: "'120px'", desc: "높이" },
+        variant: { type: "'radar' | 'pulse' | 'subtle'", default: "'radar'", desc: "애니메이션 스타일" },
+        className: { type: "string", desc: "추가 클래스" }
       },
-      example: `<BdsDateRangePicker
-  startDate="2026-09-01"
-  endDate="2026-09-30"
-  onChange={(start, end) => console.log('Selected range:', start, end)}
-/>`
+      example: `<BdsRadarSkeleton width="100%" height="240px" variant="radar" />`
     },
-    BdsActivityFeed: {
-      category: "Dashboard Suite",
-      description: "실시간 시스템 활동 및 AI 감사 로그 피드. 타임스탬프와 이벤트 상태 도트(Success, Info, Warning, Error)를 표시합니다.",
-      props: {
-        title: { type: "string", desc: "피드 상단 제목" },
-        items: {
-          type: "Array<{ id: number|string, user: string, action: string, time: string, type?: 'success'|'info'|'warning'|'error' }>",
-          required: true
-        }
-      },
-      example: `<BdsActivityFeed
-  title="실시간 시스템 감사 로그"
-  items={[
-    { id: 1, user: 'SAP 배치 엔진', action: '4,200건 전표 정합성 대사 완료', time: '방금 전', type: 'success' },
-    { id: 2, user: 'AI 센티넬', action: 'GPU 클러스터 Node-04 이상 징후 자동 완화', time: '12분 전', type: 'info' }
-  ]}
-/>`
-    },
-    BdsProgressBar: {
-      category: "Dashboard Suite",
-      description: "다단계 진행률 게이지. primary, success, warning, danger, gradient 5가지 상태 변형을 지원합니다.",
-      props: {
-        value: { type: "number", required: true, desc: "현재 값 (0~100)" },
-        label: { type: "string", desc: "진행률 상단 라벨" },
-        variant: { type: "'primary' | 'success' | 'warning' | 'danger' | 'gradient'", default: "'primary'" },
-        size: { type: "'sm' | 'md' | 'lg'", default: "'md'" }
-      },
-      example: `<BdsProgressBar label="ERP 트랜잭션 동기화" value={92} variant="gradient" />`
-    },
-    BdsDataTable: {
-      category: "SAP & ERP Suite",
-      description: "엔터프라이즈 스마트 데이터 표. 컬럼별 정렬(Sorting), 체크박스 다중 선택, 페이징을 지원합니다.",
+    BdsTelemetryTable: {
+      category: "Tactical Primitives",
+      description: "고밀도 실시간 텔레메트리 테이블 (Astryx Primitive). 0.5s 상태 다이오드, 초당 수십 건 실시간 패킷 정렬, 검색 및 긴급 필터 지원.",
       props: {
         columns: { type: "Array<{ key: string, title: string, sortable?: boolean, width?: string, align?: 'left'|'center'|'right' }>", required: true },
-        data: { type: "Record<string, any>[]", required: true },
-        selectable: { type: "boolean", default: "false" },
-        onSelectRow: { type: "(selectedIds: string[]) => void" }
+        data: { type: "Array<Record<string, any>>", required: true },
+        showDiodes: { type: "boolean", default: "true", desc: "상태 다이오드 LED 점등" },
+        onRowClick: { type: "(row: any) => void", desc: "행 클릭 콜백" }
       },
-      example: `<BdsDataTable
+      example: `<BdsTelemetryTable
   columns={[
-    { key: 'id', title: '전표 번호', sortable: true, width: '130px' },
-    { key: 'name', title: '품목 내역', sortable: true },
-    { key: 'amount', title: '공급가액', sortable: true, align: 'right' },
-    { key: 'status', title: '상태', sortable: true }
+    { key: 'ip', title: 'Source IP', sortable: true },
+    { key: 'status', title: 'Threat Level' },
+    { key: 'latency', title: 'Latency', align: 'right' }
   ]}
   data={[
-    { id: 'DOC-1001', name: '리튬 배터리 원자재', amount: '₩ 14,800,000', status: '승인완료' },
-    { id: 'DOC-1002', name: '고출력 AC 서보 모터', amount: '₩ 8,900,000', status: '승인완료' }
+    { id: 1, ip: '192.168.1.104', status: 'CRITICAL', latency: '1.2ms' },
+    { id: 2, ip: '10.0.4.12', status: 'NOMINAL', latency: '0.4ms' }
   ]}
-  selectable={true}
+  showDiodes={true}
 />`
     },
-    BdsObjectHeader: {
-      category: "SAP & ERP Suite",
-      description: "SAP Fiori 3.0 비즈니스 문서 종합 헤더. 전표 번호, 결재 상태, 마스터 속성, 핵심 KPI 지표를 요약합니다.",
+    BdsSlideOverDrawer: {
+      category: "Tactical Primitives",
+      description: "엔터프라이즈 하이덴시티 슬라이드오버 드로어 (Astryx Primitive). 위협 엔티티 상세, SAP 전표 드릴다운, WAI-ARIA 포커스 트래핑 내장.",
       props: {
-        title: { type: "string", required: true },
-        subtitle: { type: "string" },
-        status: { type: "{ label: string, variant: 'success' | 'warning' | 'error' | 'info' }" },
-        attributes: { type: "Array<{ label: string, value: string }>" },
-        kpis: { type: "Array<{ label: string, value: string, change?: string, isPositive?: boolean, subtext?: string }>" },
-        actions: { type: "React.ReactNode" }
+        isOpen: { type: "boolean", required: true, desc: "드로어 표시 여부" },
+        onClose: { type: "() => void", required: true, desc: "닫기 핸들러" },
+        title: { type: "string", required: true, desc: "드로어 상단 제목" },
+        width: { type: "string", default: "'480px'", desc: "드로어 너비" },
+        children: { type: "React.ReactNode", required: true, desc: "본문 내용" },
+        footer: { type: "React.ReactNode", desc: "하단 액션 영역" }
       },
-      example: `<BdsObjectHeader
-  title="PO-2026-SAP-8892"
-  subtitle="차세대 AI 인프라 공급 계약서"
-  status={{ label: '승인 완료', variant: 'success' }}
-  attributes={[
-    { label: '협력업체', value: '블루어드 테크놀로지' },
-    { label: '작성자', value: '김지수 수석' }
-  ]}
-  kpis={[
-    { label: '총 계약 금액', value: '₩ 142,500,000', change: '+18.4%', isPositive: true }
-  ]}
-/>`
-    },
-    BdsValueHelp: {
-      category: "SAP & ERP Suite",
-      description: "SAP F4 마스터 검색 헬프 팝업 입력창. 대용량 G/L 계정, 코스트 센터, 거래처를 실시간 모달 검색하여 선택합니다.",
-      props: {
-        label: { type: "string" },
-        value: { type: "string" },
-        onChange: { type: "(code: string, item: any) => void" }
-      },
-      example: `<BdsValueHelp
-  label="G/L 계정 코드 (F4 Search)"
-  value="5000200"
-  onChange={(code) => setAccount(code)}
-/>`
-    },
-    BdsModal: {
-      category: "Core UI",
-      description: "WAI-ARIA 규격 모달 다이얼로그. ESC 키 닫기 리스너와 포커스 트래핑이 내장되어 있습니다.",
-      props: {
-        isOpen: { type: "boolean", required: true },
-        onClose: { type: "() => void", required: true },
-        title: { type: "string" },
-        children: { type: "React.ReactNode" },
-        footer: { type: "React.ReactNode" }
-      },
-      example: `<BdsModal
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  title="알림 다이얼로그"
-  footer={<BdsButton onClick={() => setIsOpen(false)}>확인</BdsButton>}
+      example: `<BdsSlideOverDrawer
+  isOpen={isDrawerOpen}
+  onClose={() => setDrawerOpen(false)}
+  title="인시던트 RCA 상세 분석"
+  width="540px"
 >
-  <p>작업이 성공적으로 완료되었습니다.</p>
-</BdsModal>`
+  <p>상세 텔레메트리 정보...</p>
+</BdsSlideOverDrawer>`
     },
-    BdsButton: {
-      category: "Core UI",
-      description: "기본 액션 버튼. primary(#0066FF), electric(#00C2FF), secondary, outline, ghost, danger, pill, marker 스타일과 로딩 상태를 지원합니다.",
-      props: {
-        variant: { type: "'primary' | 'electric' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'pill' | 'marker'", default: "'primary'" },
-        size: { type: "'sm' | 'md' | 'lg'", default: "'md'" },
-        loading: { type: "boolean" }
-      },
-      example: `<BdsButton variant="primary" size="md">저장하기</BdsButton>`
-    },
+
+    // 2. Clean Core & AI Suite
     BdsCodeDiff: {
       category: "Clean Core & AI Suite",
-      description: "SAP Clean Core 및 ABAP 7.40+ 코드 현대화 비교 뷰어. 레거시 CBO 코드(AS-IS)와 Clean ABAP 코드(TO-BE)를 Split/Unified 모드로 비교하고 AST 등가성 검증 배지를 표시합니다.",
+      description: "SAP Clean Core 및 ABAP 7.40+ 코드 현대화 비교 뷰어. 레거시 CBO 코드와 Clean ABAP 코드를 비교하고 AST 등가성 검증 배지 표시.",
       props: {
         title: { type: "string" },
         language: { type: "string" },
         equivalenceScore: { type: "string" },
-        legacyLines: { type: "Array<{ line: number, type: 'context'|'removed', code: string }>" },
-        modernLines: { type: "Array<{ line: number, type: 'context'|'added', code: string }>" },
-        defaultView: { type: "'split' | 'unified'", default: "'split'" },
-        onApply: { type: "() => void" }
+        defaultView: { type: "'split' | 'unified'", default: "'split'" }
       },
       example: `<BdsCodeDiff title="ZMM_PO_CONFIRM · Clean ABAP 7.40+" equivalenceScore="100% AST Verified" />`
     },
     BdsRcaDrawer: {
       category: "Clean Core & AI Suite",
-      description: "AI 근본 원인 진단(Root Cause Analysis) 카드 및 슬라이드오버 드로어. SAP BAPI/CBO 타임아웃 또는 인프라 장애의 인과관계 추적 체인과 원클릭 스튜디오 전이를 지원합니다.",
+      description: "AI 근본 원인 진단(Root Cause Analysis) 카드 및 슬라이드오버 드로어. SAP BAPI/CBO 타임아웃 인과관계 추적 체인 제공.",
       props: {
         mode: { type: "'inline' | 'drawer'", default: "'inline'" },
         isOpen: { type: "boolean", default: "true" },
         incidentId: { type: "string" },
         title: { type: "string" },
-        targetObject: { type: "string" },
-        confidence: { type: "number" },
-        evidenceChain: { type: "Array<{ step: string, layer: string, detail: string, status: 'critical'|'warning'|'resolved' }>" },
-        onPrimaryAction: { type: "() => void" }
+        confidence: { type: "number" }
       },
       example: `<BdsRcaDrawer mode="inline" incidentId="RCA-2026-SAP-089" confidence={98.4} />`
     },
     BdsAppShell: {
       category: "Clean Core & AI Suite",
-      description: "Blueward 엔터프라이즈 표준 워크스페이스 셸. Sapphire Dark(#0B132B) 좌측 내비게이션 사이드바, 실시간 상태 비콘, 커맨드 헤더(Ctrl+K)를 제공합니다.",
+      description: "Blueward 엔터프라이즈 표준 워크스페이스 셸. Sapphire Dark(#0B132B) 사이드바, 실시간 상태 비콘, 커맨드 헤더 제공.",
       props: {
         appName: { type: "string" },
         environment: { type: "string" },
-        systemStatus: { type: "'online' | 'warning' | 'critical'" },
-        activeNavId: { type: "string" },
-        onNavChange: { type: "(id: string) => void" }
+        systemStatus: { type: "'online' | 'warning' | 'critical'" }
       },
       example: `<BdsAppShell appName="BLUEWARD ENTERPRISE" environment="PRD-S4HANA-01"><YourContent /></BdsAppShell>`
+    },
+
+    // 3. Observability & Monitoring Suite
+    BdsStatusBeacon: {
+      category: "Observability & Monitoring",
+      description: "실시간 노드 및 인프라 상태 비콘 (Live Status Pulse Diode). online, degraded, offline, standby 모드 지원.",
+      props: {
+        status: { type: "'online' | 'degraded' | 'offline' | 'standby'", default: "'online'" },
+        label: { type: "string" },
+        pulse: { type: "boolean", default: "true" }
+      },
+      example: `<BdsStatusBeacon status="online" label="S/4HANA App Server 01" pulse={true} />`
+    },
+    BdsMetricGauge: {
+      category: "Observability & Monitoring",
+      description: "CPU/메모리/네트워크 부하 게이지. 임계치 초과 시 경고 앰버/크림슨 색상 자동 전환.",
+      props: {
+        title: { type: "string", required: true },
+        value: { type: "number", required: true },
+        unit: { type: "string", default: "'%'" },
+        thresholds: { type: "{ warning: number, critical: number }" }
+      },
+      example: `<BdsMetricGauge title="SAP RFC Queue Load" value={78} unit="%" />`
+    },
+    BdsNodeMonitorCard: {
+      category: "Observability & Monitoring",
+      description: "서버/컨테이너 노드 상태 종합 카드. 코어 사용률, 네트워크 I/O, 활성 프로세스 지표 탑재.",
+      props: {
+        nodeName: { type: "string", required: true },
+        ip: { type: "string" },
+        cpu: { type: "number" },
+        mem: { type: "number" }
+      },
+      example: `<BdsNodeMonitorCard nodeName="node-gpu-cluster-04" ip="10.20.1.44" cpu={68} mem={82} />`
+    },
+    BdsLogConsole: {
+      category: "Observability & Monitoring",
+      description: "고속 실시간 터미널/로그 스트림 콘솔. JetBrains Mono 폰트, 자동 스크롤, 로그 레벨 필터링 지원.",
+      props: {
+        title: { type: "string" },
+        logs: { type: "Array<{ timestamp: string, level: 'INFO'|'WARN'|'ERROR'|'DEBUG', message: string }>" },
+        autoScroll: { type: "boolean", default: "true" }
+      },
+      example: `<BdsLogConsole title="실시간 침해 감지 Syslog" logs={syslogData} />`
+    },
+    BdsIncidentBanner: {
+      category: "Observability & Monitoring",
+      description: "최상단 침해 경보/인시던트 긴급 배너. Critical, Warning, Info 레벨 지원.",
+      props: {
+        level: { type: "'critical' | 'warning' | 'info'", default: "'critical'" },
+        message: { type: "string", required: true },
+        incidentId: { type: "string" },
+        onDismiss: { type: "() => void" }
+      },
+      example: `<BdsIncidentBanner level="critical" message="DDoS 의심 비정상 트래픽 급증 감지" incidentId="INC-8891" />`
+    },
+
+    // 4. Core UI & Enterprise Suite
+    BdsButton: {
+      category: "Core UI",
+      description: "기본 액션 버튼. primary(#0066FF), electric(#00C2FF), secondary, outline, ghost, danger, pill, marker 변형.",
+      props: {
+        variant: { type: "'primary' | 'electric' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'pill' | 'marker'", default: "'primary'" },
+        size: { type: "'sm' | 'md' | 'lg'", default: "'md'" },
+        loading: { type: "boolean" }
+      },
+      example: `<BdsButton variant="primary">저장하기</BdsButton>`
+    },
+    BdsBadge: {
+      category: "Core UI",
+      description: "상태 배지. success, warning, danger, info, neutral, sapphire, electric 변형 및 다이오드 점등 지원.",
+      props: {
+        variant: { type: "'success' | 'warning' | 'danger' | 'info' | 'neutral' | 'sapphire' | 'electric'", default: "'neutral'" },
+        showDiode: { type: "boolean", default: "false" }
+      },
+      example: `<BdsBadge variant="success" showDiode={true}>정상 가동</BdsBadge>`
+    },
+    BdsCard: {
+      category: "Core UI",
+      description: "엔터프라이즈 컨테이너 카드. Sapphire Dark 표면(#0B132B)과 섬세한 경계선(#1C284E) 지원.",
+      props: {
+        title: { type: "string" },
+        subtitle: { type: "string" },
+        children: { type: "React.ReactNode" }
+      },
+      example: `<BdsCard title="서버 정보">시스템 정상</BdsCard>`
+    },
+    BdsDataTable: {
+      category: "SAP & ERP Suite",
+      description: "엔터프라이즈 데이터 표. 정렬, 체크박스 선택, 페이징 지원.",
+      props: {
+        columns: { type: "Array<any>", required: true },
+        data: { type: "Array<any>", required: true },
+        selectable: { type: "boolean" }
+      },
+      example: `<BdsDataTable columns={cols} data={rows} />`
+    },
+    BdsCrudTable: {
+      category: "SAP & ERP Suite",
+      description: "생성/수정/삭제 액션 툴바가 내장된 완전 관리형 CRUD 테이블.",
+      props: {
+        columns: { type: "Array<any>", required: true },
+        data: { type: "Array<any>", required: true },
+        onAdd: { type: "() => void" },
+        onEdit: { type: "(row: any) => void" },
+        onDelete: { type: "(id: any) => void" }
+      },
+      example: `<BdsCrudTable columns={cols} data={rows} onAdd={() => {}} />`
+    },
+    BdsProcessTimeline: {
+      category: "SAP & ERP Suite",
+      description: "SAP 전표 결재 및 프로세스 진행 타임라인.",
+      props: {
+        steps: { type: "Array<{ title: string, description: string, status: 'completed'|'current'|'pending'|'error', date?: string }>" }
+      },
+      example: `<BdsProcessTimeline steps={steps} />`
+    },
+    BdsObjectHeader: {
+      category: "SAP & ERP Suite",
+      description: "SAP Fiori 3.0 비즈니스 문서 헤더. 전표 번호, 결재 상태, KPI 지표 요약.",
+      props: {
+        title: { type: "string", required: true },
+        status: { type: "any" },
+        attributes: { type: "Array<any>" },
+        kpis: { type: "Array<any>" }
+      },
+      example: `<BdsObjectHeader title="PO-2026-SAP-8892" />`
+    },
+    BdsValueHelp: {
+      category: "SAP & ERP Suite",
+      description: "SAP F4 마스터 검색 헬프 팝업 입력창.",
+      props: {
+        label: { type: "string" },
+        value: { type: "string" },
+        onChange: { type: "(val: string) => void" }
+      },
+      example: `<BdsValueHelp label="G/L 계정" value="5000200" onChange={val => {}} />`
+    },
+    BdsFilterBar: {
+      category: "SAP & ERP Suite",
+      description: "다중 조건 검색 필터바. 검색어 입력, 날짜, 드롭다운 조합 필터.",
+      props: {
+        onSearch: { type: "(filters: any) => void" },
+        onReset: { type: "() => void" }
+      },
+      example: `<BdsFilterBar onSearch={filters => console.log(filters)} />`
+    },
+    BdsStatCard: {
+      category: "Dashboard Suite",
+      description: "KPI 메트릭 카드. 숫자 지표, 전일 대비 증감률 칩, 아이콘, 미니 스파크라인 내장.",
+      props: {
+        title: { type: "string", required: true },
+        value: { type: "string | number", required: true },
+        change: { type: "string" },
+        changeType: { type: "'increase' | 'decrease' | 'neutral'" }
+      },
+      example: `<BdsStatCard title="수집 로그" value="1,428,900" change="+24.8%" changeType="increase" />`
+    },
+    BdsModal: {
+      category: "Core UI",
+      description: "WAI-ARIA 규격 모달 다이얼로그. 포커스 트래핑 내장.",
+      props: {
+        isOpen: { type: "boolean", required: true },
+        onClose: { type: "() => void", required: true },
+        title: { type: "string" }
+      },
+      example: `<BdsModal isOpen={open} onClose={() => setOpen(false)} title="모달">내용</BdsModal>`
+    },
+    BdsInput: {
+      category: "Core UI",
+      description: "엔터프라이즈 텍스트 입력창. 사파이어 다크 포커스 링 지원.",
+      props: {
+        label: { type: "string" },
+        placeholder: { type: "string" },
+        value: { type: "string" },
+        onChange: { type: "any" }
+      },
+      example: `<BdsInput label="서버 명칭" placeholder="node-01" />`
+    },
+    BdsSelect: {
+      category: "Core UI",
+      description: "엔터프라이즈 드롭다운 선택기.",
+      props: {
+        options: { type: "Array<{ label: string, value: any }>" },
+        value: { type: "any" },
+        onChange: { type: "any" }
+      },
+      example: `<BdsSelect options={[{ label: 'PRD', value: 'prd' }]} />`
+    },
+    BdsSwitch: {
+      category: "Core UI",
+      description: "토글 스위치 컴포넌트.",
+      props: {
+        checked: { type: "boolean" },
+        onChange: { type: "(checked: boolean) => void" }
+      },
+      example: `<BdsSwitch checked={true} onChange={c => {}} />`
+    },
+    BdsSlider: {
+      category: "Core UI",
+      description: "수치 조절 슬라이더.",
+      props: {
+        value: { type: "number" },
+        min: { type: "number" },
+        max: { type: "number" },
+        onChange: { type: "(val: number) => void" }
+      },
+      example: `<BdsSlider value={50} min={0} max={100} onChange={() => {}} />`
+    },
+    BdsTabs: {
+      category: "Core UI",
+      description: "탭 내비게이션.",
+      props: {
+        tabs: { type: "Array<{ id: string, label: string }>" },
+        activeTab: { type: "string" },
+        onChange: { type: "(id: string) => void" }
+      },
+      example: `<BdsTabs tabs={[{ id: '1', label: '개요' }]} activeTab="1" onChange={() => {}} />`
+    },
+    BdsEmptyState: {
+      category: "Core UI",
+      description: "데이터 없음 빈 화면 안내 컴포넌트.",
+      props: {
+        title: { type: "string" },
+        description: { type: "string" }
+      },
+      example: `<BdsEmptyState title="인시던트 없음" description="현재 탐지된 위협이 없습니다." />`
+    },
+    BdsGrid: {
+      category: "Layout System",
+      description: "12컬럼 반응형 그리드 컨테이너.",
+      props: {
+        children: { type: "React.ReactNode" },
+        cols: { type: "number", default: "12" }
+      },
+      example: `<BdsGrid cols={12}><BdsGridCol span={6}>A</BdsGridCol></BdsGrid>`
     }
   },
   templates: {
@@ -224,90 +372,93 @@ import {
   BdsStatCard,
   BdsDateRangePicker,
   BdsProgressBar,
-  BdsActivityFeed,
-  BdsDataTable,
-  BdsThemeProvider
+  BdsTelemetryTable,
+  BdsSplitPane,
+  BdsLogConsole,
+  BdsStatusBeacon
 } from 'blueward-design-system';
-import { Database, DollarSign, Cpu, Zap } from 'lucide-react';
+import { Database, ShieldAlert, Cpu, Zap } from 'lucide-react';
 
-export function AIOpsDashboard() {
-  const [dateRange, setDateRange] = useState(['2026-09-01', '2026-09-30']);
+export function SentinelObservabilityDashboard() {
+  const [dateRange, setDateRange] = useState(['2026-11-17', '2026-11-17']);
 
   return (
-    <BdsThemeProvider defaultPrimaryColor="#0066FF">
-      <div className="p-8 space-y-6 min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100">
-        {/* Top Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
-          <div>
-            <h1 className="text-xl font-extrabold tracking-tight">전사 AIOps 실시간 관제 센터</h1>
-            <p className="text-xs text-slate-500">실시간 텔레메트리 및 이상 징후 자동 탐지</p>
+    <div className="p-6 space-y-6 min-h-screen bg-[#060B18] text-slate-100 font-sans">
+      <div className="flex items-center justify-between pb-4 border-b border-[#1C284E]">
+        <div>
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl font-bold tracking-tight text-white">BLUEWARD SENTINEL AIOps HQ</h1>
+            <BdsStatusBeacon status="online" label="SOC LIVE" pulse={true} />
           </div>
-          <BdsDateRangePicker
-            startDate={dateRange[0]}
-            endDate={dateRange[1]}
-            onChange={(s, e) => setDateRange([s, e])}
-          />
+          <p className="text-xs text-slate-400 mt-1">실시간 전술 위협 탐지 및 Clean Core 관제</p>
         </div>
-
-        {/* 4 Stat Cards */}
-        <div className="grid grid-cols-4 gap-4">
-          <BdsStatCard
-            title="총 로그 수집량"
-            value="1,428,900 건"
-            change="+24.8%"
-            changeType="increase"
-            icon={Database}
-            iconColor="blue"
-            sparklineData={[30, 45, 50, 70, 65, 85, 90, 110]}
-          />
-          <BdsStatCard
-            title="월간 클라우드 매출"
-            value="₩ 842.5M"
-            change="+12.4%"
-            changeType="increase"
-            icon={DollarSign}
-            iconColor="emerald"
-            progress={84}
-          />
-          <BdsStatCard
-            title="GPU 클러스터 점유율"
-            value="94.2%"
-            change="-2.1%"
-            changeType="decrease"
-            icon={Cpu}
-            iconColor="purple"
-            sparklineData={[90, 92, 95, 93, 96, 94, 95, 94]}
-          />
-          <BdsStatCard
-            title="장애 인시던트"
-            value="0 건"
-            change="0%"
-            changeType="neutral"
-            icon={Zap}
-            iconColor="rose"
-            progress={0}
-          />
-        </div>
-
-        {/* Real-time Activity Feed & Resource Progress */}
-        <div className="grid grid-cols-12 gap-6">
-          <div className="col-span-7">
-            <BdsActivityFeed
-              title="실시간 시스템 감사 및 AI 조치 로그"
-              items={[
-                { id: 1, user: 'SAP 배치 엔진', action: '4,200건 전표 정합성 대사 완료', time: '방금 전', type: 'success' },
-                { id: 2, user: 'AI 센티넬', action: 'Node-04 메모리 부하 자동 정상화', time: '12분 전', type: 'info' }
-              ]}
-            />
-          </div>
-          <div className="col-span-5 p-6 rounded-2xl border bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 space-y-4">
-            <h3 className="text-xs font-bold uppercase text-slate-400">시스템 자원 현황</h3>
-            <BdsProgressBar label="ERP 트랜잭션 동기화율" value={92} variant="gradient" />
-            <BdsProgressBar label="스토리지 가용 용량" value={68} variant="primary" />
-          </div>
-        </div>
+        <BdsDateRangePicker
+          startDate={dateRange[0]}
+          endDate={dateRange[1]}
+          onChange={(s, e) => setDateRange([s, e])}
+        />
       </div>
-    </BdsThemeProvider>
+
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+        <BdsStatCard title="수집 위협 텔레메트리" value="4,829,120" change="+14.2%" changeType="increase" icon={Database} iconColor="blue" />
+        <BdsStatCard title="차단된 이상 공격" value="1,248" change="-8.4%" changeType="decrease" icon={ShieldAlert} iconColor="rose" />
+        <BdsStatCard title="GPU 엔진 부하" value="64.2%" change="+2.1%" changeType="increase" icon={Cpu} iconColor="amber" />
+        <BdsStatCard title="평균 완화 응답 속도" value="0.48s" change="-32ms" changeType="decrease" icon={Zap} iconColor="emerald" />
+      </div>
+
+      <BdsSplitPane
+        direction="horizontal"
+        initialSplit={65}
+        leftPane={
+          <BdsTelemetryTable
+            columns={[
+              { key: 'ip', title: 'Target Host / IP', sortable: true },
+              { key: 'threat', title: 'Threat Vector' },
+              { key: 'mitigation', title: 'Mitigation Status' },
+              { key: 'latency', title: 'Response', align: 'right' }
+            ]}
+            data={[
+              { id: 1, ip: '10.200.4.19 (S/4HANA-PRD)', threat: 'RFC Buffer Overflow Attempt', mitigation: 'BLOCKED', latency: '0.2ms' },
+              { id: 2, ip: '172.16.8.91 (BTP-GATEWAY)', threat: 'JWT Spoofing Probe', mitigation: 'QUARANTINED', latency: '1.4ms' }
+            ]}
+          />
+        }
+        rightPane={
+          <BdsLogConsole
+            title="Sentinel Syslog Stream"
+            logs={[
+              { timestamp: '13:21:04', level: 'INFO', message: 'S/4HANA RFC Gateway healthcheck 200 OK' },
+              { timestamp: '13:21:42', level: 'WARN', message: 'High connection attempts on port 3300' }
+            ]}
+          />
+        }
+      />
+    </div>
+  );
+}`,
+    clean_core_studio: `import React from 'react';
+import { BdsAppShell, BdsCodeDiff, BdsRcaDrawer, BdsStatusBeacon } from 'blueward-design-system';
+
+export function CleanCoreStudio() {
+  return (
+    <BdsAppShell appName="BLUEWARD CLEAN CORE STUDIO" environment="S/4HANA 2023 FPS02" systemStatus="online">
+      <div className="p-6 space-y-6">
+        <div className="flex items-center justify-between">
+          <h2 className="text-lg font-bold text-white">CBO Modernization & AST Equivalence Review</h2>
+          <BdsStatusBeacon status="online" label="100% AST Verified" />
+        </div>
+        <BdsCodeDiff
+          title="ZMM_INVOICE_POST · Legacy CBO vs Modern Clean ABAP"
+          equivalenceScore="100% Equivalence"
+        />
+        <BdsRcaDrawer
+          mode="inline"
+          incidentId="SAP-RCA-2026-904"
+          confidence={99.2}
+          title="RFC Destination Timeout Root Cause Analysis"
+        />
+      </div>
+    </BdsAppShell>
   );
 }`
   }

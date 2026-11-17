@@ -1,9 +1,11 @@
 import { colors } from './colors';
 import { typography } from './typography';
+import * as themeEngine from './bdsThemeEngine';
 
 export * from './colors';
 export * from './typography';
-export { colors, typography };
+export * from './bdsThemeEngine';
+export { colors, typography, themeEngine };
 
 export const theme = {
   colors,
@@ -13,4 +15,5 @@ export const theme = {
     pill: '20px',
     card: '10px',
   },
+  engine: themeEngine
 };

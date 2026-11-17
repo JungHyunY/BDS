@@ -7,7 +7,7 @@ const variantStyles = {
   electric:
     'bg-[#00C2FF] hover:bg-[#00A8E0] text-[#060B18] font-bold shadow-sm border border-[#00C2FF]/80 focus:ring-2 focus:ring-[#00C2FF]/40',
   secondary:
-    'bg-slate-900 hover:bg-slate-800 text-white dark:bg-[#111C3D] dark:hover:bg-[#1C284E] dark:text-slate-100 border border-slate-800 dark:border-[#263563]',
+    'bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-[#111C3D] dark:hover:bg-[#1C284E] dark:text-slate-100 border border-slate-300 dark:border-[#263563]',
   outline:
     'border border-slate-300 dark:border-[#1C284E] hover:border-[#0066FF] dark:hover:border-[#00C2FF] hover:bg-slate-50 dark:hover:bg-[#111C3D] text-slate-700 dark:text-slate-200',
   ghost:
@@ -15,7 +15,7 @@ const variantStyles = {
   danger:
     'bg-rose-600 hover:bg-rose-500 text-white shadow-sm border border-rose-500/40 focus:ring-2 focus:ring-rose-500/30',
   pill:
-    'bg-[#171717] hover:bg-[#2B1A07] text-white dark:bg-white dark:hover:bg-slate-200 dark:text-[#060B18] rounded-[20px] shadow-sm font-bold tracking-tight',
+    'bg-blue-50 hover:bg-blue-100 text-[#0066FF] border border-blue-200 dark:bg-[#111C3D] dark:text-blue-300 rounded-[20px] shadow-xs font-bold tracking-tight',
   marker:
     'bg-[#FF6F1E] hover:bg-[#CE500A] text-white shadow-sm border border-[#CE500A]/40 focus:ring-2 focus:ring-[#FF6F1E]/30',
 };
@@ -43,7 +43,7 @@ export default function BdsButton({
     <button
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none',
+        'inline-flex items-center justify-center font-semibold transition-all duration-150 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none select-none whitespace-nowrap shrink-0',
         isPill ? 'rounded-[20px]' : 'rounded-[var(--bds-radius,10px)]',
         variantStyles[variant] || variantStyles.primary,
         sizeStyles[size] || sizeStyles.md,

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Code2, CheckCircle2, Copy, Check, Sparkles, ArrowRight, ShieldCheck } from 'lucide-react';
 import { cn } from '../../utils/cn';
 
@@ -42,8 +42,32 @@ export default function BdsCodeDiff({
   const [viewMode, setViewMode] = useState(defaultView);
   const [copied, setCopied] = useState(false);
 
+  // Normalize legacyLines if passed as raw string or array
+  const parsedLegacyLines = useMemo(() => {
+    if (typeof legacyLines === 'string') {
+      return legacyLines.split('\n').map((code, idx) => ({
+        line: idx + 1,
+        type: 'removed',
+        code
+      }));
+    }
+    return Array.isArray(legacyLines) ? legacyLines : DEFAULT_LEGACY_LINES;
+  }, [legacyLines]);
+
+  // Normalize modernLines if passed as raw string or array
+  const parsedModernLines = useMemo(() => {
+    if (typeof modernLines === 'string') {
+      return modernLines.split('\n').map((code, idx) => ({
+        line: idx + 1,
+        type: 'added',
+        code
+      }));
+    }
+    return Array.isArray(modernLines) ? modernLines : DEFAULT_MODERN_LINES;
+  }, [modernLines]);
+
   const handleCopyModern = () => {
-    const text = modernLines.map((l) => l.code).join('\n');
+    const text = parsedModernLines.map((l) => l.code).join('\n');
     if (navigator?.clipboard) {
       navigator.clipboard.writeText(text);
     }
@@ -147,24 +171,26 @@ export default function BdsCodeDiff({
 
       {/* Diff Code Panels */}
       {viewMode === 'split' ? (
-        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#1C284E] bg-[#060B18] text-slate-200 font-mono text-[11px]">
+        <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-slate-200 dark:divide-[#1C284E] bg-slate-50 dark:bg-[#060B18] text-slate-800 dark:text-slate-200 font-mono text-[11px]">
           {/* Left: Legacy */}
-          <div className="overflow-x-auto">
-            <div className="px-4 py-2 bg-[#0B132B] border-b border-[#1C284E] flex items-center justify-between text-[10px] font-bold text-rose-400">
+          <div className="overflow-x-auto max-h-80">
+            <div className="px-4 py-2 bg-slate-100 dark:bg-[#0B132B] border-b border-slate-200 dark:border-[#1C284E] flex items-center justify-between text-[10px] font-bold text-rose-600 dark:text-rose-400 sticky top-0 z-10">
               <span>AS-IS · LEGACY CBO (SYNTAX WARNING)</span>
-              <span>-{legacyLines.filter((l) => l.type === 'removed').length} lines</span>
+              <span>-{parsedLegacyLines.filter((l) => l.type === 'removed').length} lines</span>
             </div>
-            <div className="p-3 space-y-1">
-              {legacyLines.map((item, idx) => (
+            <div className="p-3 space-y-0.5">
+              {parsedLegacyLines.map((item, idx) => (
                 <div
                   key={idx}
                   className={cn(
                     'flex items-start px-2 py-0.5 rounded leading-relaxed',
-                    item.type === 'removed' ? 'bg-rose-950/55 text-rose-200 border-l-2 border-rose-500' : 'text-slate-400'
+                    item.type === 'removed'
+                      ? 'bg-rose-50 text-rose-900 border-l-2 border-rose-500 dark:bg-rose-950/55 dark:text-rose-200'
+                      : 'text-slate-600 dark:text-slate-400'
                   )}
                 >
-                  <span className="w-8 shrink-0 text-slate-600 select-none tabular-nums">{item.line}</span>
-                  <span className="w-4 shrink-0 select-none font-bold text-rose-400">
+                  <span className="w-8 shrink-0 text-slate-400 dark:text-slate-600 select-none tabular-nums">{item.line}</span>
+                  <span className="w-4 shrink-0 select-none font-bold text-rose-500 dark:text-rose-400">
                     {item.type === 'removed' ? '-' : ' '}
                   </span>
                   <pre className="whitespace-pre overflow-x-auto">{item.code}</pre>
@@ -174,22 +200,24 @@ export default function BdsCodeDiff({
           </div>
 
           {/* Right: Clean Core */}
-          <div className="overflow-x-auto">
-            <div className="px-4 py-2 bg-[#0B132B] border-b border-[#1C284E] flex items-center justify-between text-[10px] font-bold text-emerald-400">
+          <div className="overflow-x-auto max-h-80">
+            <div className="px-4 py-2 bg-slate-100 dark:bg-[#0B132B] border-b border-slate-200 dark:border-[#1C284E] flex items-center justify-between text-[10px] font-bold text-emerald-600 dark:text-emerald-400 sticky top-0 z-10">
               <span>TO-BE · CLEAN ABAP 7.40+ (S/4HANA STANDARD)</span>
-              <span>+{modernLines.filter((l) => l.type === 'added').length} lines</span>
+              <span>+{parsedModernLines.filter((l) => l.type === 'added').length} lines</span>
             </div>
-            <div className="p-3 space-y-1">
-              {modernLines.map((item, idx) => (
+            <div className="p-3 space-y-0.5">
+              {parsedModernLines.map((item, idx) => (
                 <div
                   key={idx}
                   className={cn(
                     'flex items-start px-2 py-0.5 rounded leading-relaxed',
-                    item.type === 'added' ? 'bg-emerald-950/50 text-emerald-200 border-l-2 border-emerald-500' : 'text-slate-400'
+                    item.type === 'added'
+                      ? 'bg-emerald-50 text-emerald-900 border-l-2 border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-200'
+                      : 'text-slate-600 dark:text-slate-400'
                   )}
                 >
-                  <span className="w-8 shrink-0 text-slate-600 select-none tabular-nums">{item.line}</span>
-                  <span className="w-4 shrink-0 select-none font-bold text-emerald-400">
+                  <span className="w-8 shrink-0 text-slate-400 dark:text-slate-600 select-none tabular-nums">{item.line}</span>
+                  <span className="w-4 shrink-0 select-none font-bold text-emerald-600 dark:text-emerald-400">
                     {item.type === 'added' ? '+' : ' '}
                   </span>
                   <pre className="whitespace-pre overflow-x-auto">{item.code}</pre>
@@ -199,31 +227,31 @@ export default function BdsCodeDiff({
           </div>
         </div>
       ) : (
-        <div className="bg-[#060B18] text-slate-200 font-mono text-[11px] p-3 space-y-1 overflow-x-auto">
-          {legacyLines
+        <div className="bg-slate-50 dark:bg-[#060B18] text-slate-800 dark:text-slate-200 font-mono text-[11px] p-3 space-y-0.5 overflow-x-auto max-h-80">
+          {parsedLegacyLines
             .filter((l) => l.type === 'removed')
             .map((item, idx) => (
               <div
                 key={`rem-${idx}`}
-                className="flex items-start px-2 py-0.5 rounded bg-rose-950/50 text-rose-200 border-l-2 border-rose-500"
+                className="flex items-start px-2 py-0.5 rounded bg-rose-50 text-rose-900 border-l-2 border-rose-500 dark:bg-rose-950/50 dark:text-rose-200"
               >
-                <span className="w-8 shrink-0 text-slate-600 select-none tabular-nums">{item.line}</span>
-                <span className="w-4 shrink-0 select-none font-bold text-rose-400">-</span>
+                <span className="w-8 shrink-0 text-slate-400 dark:text-slate-600 select-none tabular-nums">{item.line}</span>
+                <span className="w-4 shrink-0 select-none font-bold text-rose-500 dark:text-rose-400">-</span>
                 <pre className="whitespace-pre">{item.code}</pre>
               </div>
             ))}
-          {modernLines.map((item, idx) => (
+          {parsedModernLines.map((item, idx) => (
             <div
               key={`add-${idx}`}
               className={cn(
                 'flex items-start px-2 py-0.5 rounded',
                 item.type === 'added'
-                  ? 'bg-emerald-950/50 text-emerald-200 border-l-2 border-emerald-500'
-                  : 'text-slate-400'
+                  ? 'bg-emerald-50 text-emerald-900 border-l-2 border-emerald-500 dark:bg-emerald-950/50 dark:text-emerald-200'
+                  : 'text-slate-600 dark:text-slate-400'
               )}
             >
-              <span className="w-8 shrink-0 text-slate-600 select-none tabular-nums">{item.line}</span>
-              <span className="w-4 shrink-0 select-none font-bold text-emerald-400">
+              <span className="w-8 shrink-0 text-slate-400 dark:text-slate-600 select-none tabular-nums">{item.line}</span>
+              <span className="w-4 shrink-0 select-none font-bold text-emerald-600 dark:text-emerald-400">
                 {item.type === 'added' ? '+' : ' '}
               </span>
               <pre className="whitespace-pre">{item.code}</pre>

@@ -56,8 +56,14 @@ import {
   BdsIncidentBanner,
   BdsCodeDiff,
   BdsRcaDrawer,
-  BdsAppShell
+  BdsAppShell,
+  // Astryx Tactical & SOC Primitives
+  BdsSplitPane,
+  BdsRadarSkeleton,
+  BdsTelemetryTable,
+  BdsSlideOverDrawer
 } from './components';
+import { applyTheme, getActiveTheme } from './tokens/bdsThemeEngine';
 
 const BRAND_SWATCHES = [
   {
@@ -149,6 +155,10 @@ export default function App() {
   const [shellNav, setShellNav] = useState('clean-studio');
   const [patchApplied, setPatchApplied] = useState(false);
 
+  // Astryx Tactical Primitives Interactive States
+  const [astryxDrawerOpen, setAstryxDrawerOpen] = useState(false);
+  const [currentTheme, setCurrentTheme] = useState('sapphireOps');
+
   const handleCopyHex = (hex) => {
     if (navigator?.clipboard) {
       navigator.clipboard.writeText(hex);
@@ -186,7 +196,8 @@ export default function App() {
     { id: 'core', label: '02. Core UI Suite', count: '11' },
     { id: 'sap-fiori', label: '03. SAP S/4HANA Fiori', count: '7' },
     { id: 'observability', label: '04. Sentinel AIOps', count: '8' },
-    { id: 'clean-core', label: '05. Clean Core AI Studio', count: '3' }
+    { id: 'clean-core', label: '05. Clean Core AI Studio', count: '3' },
+    { id: 'astryx', label: '06. Astryx Tactical & Primitives', count: '4' }
   ];
 
   return (
@@ -204,8 +215,8 @@ export default function App() {
                   <span className="font-extrabold tracking-tight text-sm text-slate-900 dark:text-white">
                     BLUEWARD DESIGN SYSTEM
                   </span>
-                  <BdsBadge variant="brand" dot>v2.0.0</BdsBadge>
-                  <BdsBadge variant="forward">29 Components</BdsBadge>
+                  <BdsBadge variant="brand" dot>v2.1.0</BdsBadge>
+                  <BdsBadge variant="forward">33 Components [Astryx-Ready]</BdsBadge>
                 </div>
                 <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                   Blue Chip Enterprise Reliability + Forward AI Velocity · AgentBlueS &amp; Sentinel Standard
@@ -906,6 +917,130 @@ export default function App() {
               </div>
             </div>
           )}
+
+          {/* 06. Astryx Tactical & Primitives Section */}
+          {activeDomain === 'astryx' && (
+            <div className="space-y-8 animate-fadeIn">
+              {/* Theme Presets Switcher Bar */}
+              <div className="rounded-xl border border-slate-200 dark:border-[#1C284E] bg-white dark:bg-[#0B132B] p-5 shadow-sm space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <Palette className="w-4 h-4 text-[#0066FF] dark:text-[#00C2FF]" />
+                      <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                        Astryx Zero-Rerender Theme Engine (`defineTheme`)
+                      </h3>
+                      <BdsBadge variant="forward">Paint-Time Instant Switching</BdsBadge>
+                    </div>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                      CSS Custom Properties 직접 주입 방식으로 가상 돔 재렌더링 없이 즉각 테마를 교체합니다.
+                    </p>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    {[
+                      { id: 'sapphireOps', label: 'Sapphire Ops (기본)', color: '#0066FF' },
+                      { id: 'sentinelCyber', label: 'Sentinel Cyber (침해대응)', color: '#00C2FF' },
+                      { id: 'sapHorizon', label: 'SAP Horizon (ERP)', color: '#0070F2' },
+                      { id: 'darkVoid', label: 'Dark Void (OLED SOC)', color: '#000000' }
+                    ].map((t) => (
+                      <button
+                        key={t.id}
+                        type="button"
+                        onClick={() => {
+                          applyTheme(t.id);
+                          setCurrentTheme(t.id);
+                        }}
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition-all border ${
+                          currentTheme === t.id
+                            ? 'border-[#0066FF] dark:border-[#00C2FF] bg-[#0066FF]/10 text-[#0066FF] dark:text-[#00C2FF] ring-2 ring-[#0066FF]/20'
+                            : 'border-slate-200 dark:border-[#1C284E] bg-slate-50 dark:bg-[#060B18] text-slate-600 dark:text-slate-300 hover:border-slate-300'
+                        }`}
+                      >
+                        <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: t.color }} />
+                        {t.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              {/* Astryx Primitive: BdsSplitPane with Telemetry & Log Console */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      BdsSplitPane · SOC Sentinel Multi-Pane Triage View
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      실시간 위협 텔레메트리 테이블과 Syslog 스트림 콘솔을 드래그 리사이즈 및 원클릭 접기 기능으로 분할 관제합니다.
+                    </p>
+                  </div>
+                  <BdsButton
+                    size="sm"
+                    variant="outline"
+                    icon={Terminal}
+                    onClick={() => setAstryxDrawerOpen(true)}
+                  >
+                    Open Threat Inspector
+                  </BdsButton>
+                </div>
+
+                <BdsSplitPane
+                  direction="horizontal"
+                  initialSplit={62}
+                  leftPane={
+                    <BdsTelemetryTable
+                      columns={[
+                        { key: 'ip', title: 'Target Host / IP', sortable: true },
+                        { key: 'threat', title: 'Threat Vector' },
+                        { key: 'status', title: 'Status Diode' },
+                        { key: 'latency', title: 'Response', align: 'right' }
+                      ]}
+                      data={[
+                        { id: 1, ip: '10.200.4.19 (S/4HANA-PRD)', threat: 'RFC Buffer Overflow Attempt', status: 'CRITICAL', latency: '0.2ms' },
+                        { id: 2, ip: '172.16.8.91 (BTP-GATEWAY)', threat: 'JWT Spoofing Probe', status: 'WARN', latency: '1.4ms' },
+                        { id: 3, ip: '192.168.10.5 (AGENT-BLUES)', threat: 'Deterministic AST Verification', status: 'NOMINAL', latency: '0.1ms' },
+                        { id: 4, ip: '10.0.1.100 (CENTRAL-DB)', threat: 'SQL Query Pool Nominal', status: 'SAFE', latency: '0.4ms' }
+                      ]}
+                      onRowClick={(row) => setAstryxDrawerOpen(true)}
+                    />
+                  }
+                  rightPane={
+                    <BdsLogConsole
+                      title="Sentinel Live Telemetry Stream"
+                      logs={[
+                        { timestamp: '13:25:01', level: 'INFO', message: 'S/4HANA RFC Gateway healthcheck 200 OK' },
+                        { timestamp: '13:25:12', level: 'WARN', message: 'High connection attempts on port 3300' },
+                        { timestamp: '13:25:28', level: 'ERROR', message: 'Packet anomaly detected on node-04 (signature matched)' },
+                        { timestamp: '13:25:40', level: 'INFO', message: 'Mitigation rule #4928 activated via AgentBlueS' }
+                      ]}
+                    />
+                  }
+                />
+              </div>
+
+              {/* Astryx Primitive: BdsRadarSkeleton */}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">
+                      BdsRadarSkeleton · AIOps Laser Radar Sweep Beam
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      고밀도 관제 데이터 수신 중 발생하는 스캔라인 빔 애니메이션 로더입니다.
+                    </p>
+                  </div>
+                  <BdsBadge variant="brand">Radar Beam Active</BdsBadge>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                  <BdsRadarSkeleton width="100%" height="130px" variant="radar" />
+                  <BdsRadarSkeleton width="100%" height="130px" variant="radar" />
+                  <BdsRadarSkeleton width="100%" height="130px" variant="pulse" />
+                </div>
+              </div>
+            </div>
+          )}
         </main>
 
         {/* Global Modal Demo */}
@@ -944,6 +1079,46 @@ export default function App() {
             setActiveDomain('clean-core');
           }}
         />
+
+        {/* Astryx Slide-Over Drawer Demo */}
+        <BdsSlideOverDrawer
+          isOpen={astryxDrawerOpen}
+          onClose={() => setAstryxDrawerOpen(false)}
+          title="SOC Threat Vector Drill-Down"
+          subtitle="Target: 10.200.4.19 (S/4HANA-PRD)"
+          width="500px"
+          footer={
+            <>
+              <BdsButton variant="ghost" onClick={() => setAstryxDrawerOpen(false)}>
+                Dismiss
+              </BdsButton>
+              <BdsButton variant="danger" onClick={() => setAstryxDrawerOpen(false)}>
+                Isolate Host
+              </BdsButton>
+            </>
+          }
+        >
+          <div className="space-y-4">
+            <div className="p-3.5 rounded-xl border border-rose-500/20 bg-rose-500/5 text-rose-400">
+              <div className="flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-rose-500 animate-ping" />
+                <span className="text-xs font-bold uppercase">Critical Signature Match: CVE-2026-RFC-094</span>
+              </div>
+              <p className="text-xs text-slate-300 mt-2">
+                비정상적인 대용량 바이너리 페이로드가 S/4HANA RFC Gateway(포트 3300)로 12회 연속 인입되었습니다.
+              </p>
+            </div>
+
+            <div className="space-y-2">
+              <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider">추천 대응 조치</h4>
+              <div className="p-3 rounded-lg border border-slate-200 dark:border-[#1C284E] bg-slate-50 dark:bg-[#060B18] space-y-1 text-xs">
+                <p className="text-slate-200 font-semibold">1. AgentBlueS AST 격리 프로토콜 발효</p>
+                <p className="text-slate-400">2. 의심 IP(10.200.4.19) 세션 즉시 강제 종료</p>
+                <p className="text-slate-400">3. BAPI 인증 토큰 전수 재발급</p>
+              </div>
+            </div>
+          </div>
+        </BdsSlideOverDrawer>
       </div>
     </div>
   );

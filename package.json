@@ -1,7 +1,7 @@
 {
   "name": "blueward-design-system",
-  "version": "2.0.0",
-  "description": "Official Enterprise React UI Design System for Blueward (BDS v2.0) - SAP Clean Core Studio, Sentinel AIOps Observability, Fiori Enterprise UX, and Unslop Craft Standards",
+  "version": "2.1.0",
+  "description": "Official Enterprise React UI Design System for Blueward (BDS v2.1 Astryx-Ready) - SAP Clean Core Studio, Sentinel AIOps Observability, Fiori Enterprise UX, and Astryx Architecture",
   "author": "Blueward Team",
   "license": "MIT",
   "main": "dist/index.cjs",
@@ -63,18 +63,21 @@
   },
   "files": [
     "dist",
+    "bin",
     "mcp",
     "src/tokens",
     "README.md",
     "README_KR.md",
     "LICENSE",
-    "tailwind.preset.cjs"
+    "tailwind.preset.cjs",
+    "bds-agent.config.json"
   ],
   "publishConfig": {
     "access": "public"
   },
   "style": "dist/style.css",
   "bin": {
+    "bds": "./bin/bds.js",
     "blueward-mcp": "./mcp/index.js"
   },
   "repository": {

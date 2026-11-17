@@ -1,8 +1,8 @@
-// Blueward Design System (BDS) v2.0 - Enterprise React Component Library
-export { colors, typography, theme } from './tokens';
+// Blueward Design System (BDS v2.1) - Enterprise React Component Library (Astryx-Ready)
+export { colors, typography, theme, themeEngine, defineTheme, applyTheme, getActiveTheme, onThemeChange, THEME_PRESETS } from './tokens';
 export { cn } from './utils/cn';
 
-// Complete Component Export (29 Components)
+// Complete Component Export (33 Components)
 export {
   BdsButton,
   BdsBadge,
@@ -12,9 +12,15 @@ export {
   BdsSlider,
   BdsModal,
   BdsSelect,
+  // Astryx Tactical & SOC Observability Primitives (v2.1)
+  BdsSplitPane,
+  BdsRadarSkeleton,
+  BdsTelemetryTable,
+  BdsSlideOverDrawer,
   // SAP Enterprise UX Components
   BdsObjectHeader,
   BdsDataTable,
+  BdsCrudTable,
   BdsProcessTimeline,
   BdsFilterBar,
   BdsValueHelp,
@@ -31,16 +37,16 @@ export {
   BdsDateRangePicker,
   BdsThemeProvider,
   useBdsTheme,
-  // Grid Layout System (BDS v1.2)
+  // Grid Layout System
   BdsGrid,
   BdsGridCol,
-  // Observability & Monitoring Suite (BDS v1.2)
+  // Observability & Monitoring Suite
   BdsStatusBeacon,
   BdsMetricGauge,
   BdsNodeMonitorCard,
   BdsLogConsole,
   BdsIncidentBanner,
-  // Clean Core, AI RCA & Workspace Suite (BDS v2.0)
+  // Clean Core, AI RCA & Workspace Suite
   BdsCodeDiff,
   BdsRcaDrawer,
   BdsAppShell

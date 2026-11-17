@@ -8,9 +8,16 @@ export { default as BdsSlider } from './Slider/BdsSlider';
 export { default as BdsModal } from './Modal/BdsModal';
 export { default as BdsSelect } from './Select/BdsSelect';
 
+// Astryx Tactical & SOC Observability Primitives (v2.1)
+export { default as BdsSplitPane } from './SplitPane/BdsSplitPane';
+export { default as BdsRadarSkeleton } from './RadarSkeleton/BdsRadarSkeleton';
+export { default as BdsTelemetryTable } from './TelemetryTable/BdsTelemetryTable';
+export { default as BdsSlideOverDrawer } from './SlideOverDrawer/BdsSlideOverDrawer';
+
 // SAP & Enterprise UX Components
 export { default as BdsObjectHeader } from './ObjectHeader/BdsObjectHeader';
 export { default as BdsDataTable } from './DataTable/BdsDataTable';
+export { default as BdsCrudTable } from './CrudTable/BdsCrudTable';
 export { default as BdsProcessTimeline } from './ProcessTimeline/BdsProcessTimeline';
 export { default as BdsFilterBar } from './FilterBar/BdsFilterBar';
 export { default as BdsValueHelp } from './ValueHelp/BdsValueHelp';
@@ -36,7 +43,7 @@ export { default as BdsNodeMonitorCard } from './Monitoring/BdsNodeMonitorCard';
 export { default as BdsLogConsole } from './Monitoring/BdsLogConsole';
 export { default as BdsIncidentBanner } from './Monitoring/BdsIncidentBanner';
 
-// Blueward v2.0 Clean Core, AI RCA & Workspace Suite (AgentBlueS)
+// Blueward Clean Core, AI RCA & Workspace Suite (AgentBlueS)
 export { default as BdsCodeDiff } from './CleanCore/BdsCodeDiff';
 export { default as BdsRcaDrawer } from './CleanCore/BdsRcaDrawer';
 export { default as BdsAppShell } from './AppShell/BdsAppShell';

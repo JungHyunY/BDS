@@ -124,6 +124,37 @@ export interface BdsDataTableProps {
 }
 export declare const BdsDataTable: React.FC<BdsDataTableProps>;
 
+export interface BdsCrudTableColumn {
+  key: string;
+  label: string;
+  width?: string;
+  editable?: boolean;
+  required?: boolean;
+  type?: 'text' | 'number' | 'select' | 'f4';
+  options?: Array<{ label: string; value: string }>;
+  defaultValue?: any;
+}
+
+export interface BdsCrudCluster {
+  id: string;
+  label: string;
+  count?: number;
+}
+
+export interface BdsCrudTableProps {
+  title?: string;
+  tableCode?: string;
+  columns: BdsCrudTableColumn[];
+  data: Record<string, any>[];
+  clusters?: BdsCrudCluster[];
+  activeCluster?: string;
+  onClusterChange?: (clusterId: string) => void;
+  onSave?: (allRows: Record<string, any>[], delta: { addedRows: any[]; modifiedRows: any[]; deletedRows: any[] }) => void;
+  onRowChange?: (row: Record<string, any>) => void;
+  className?: string;
+}
+export declare const BdsCrudTable: React.FC<BdsCrudTableProps>;
+
 export interface BdsProcessStep {
   id: string | number;
   title: string;
@@ -458,4 +489,69 @@ export interface BdsAppShellProps {
   className?: string;
 }
 export declare const BdsAppShell: React.FC<BdsAppShellProps>;
+
+// Astryx Tactical & SOC Observability Primitives (v2.1)
+export interface BdsSplitPaneProps {
+  direction?: 'horizontal' | 'vertical';
+  initialSplit?: number;
+  minSize?: number;
+  leftPane: React.ReactNode;
+  rightPane: React.ReactNode;
+  className?: string;
+}
+export declare const BdsSplitPane: React.FC<BdsSplitPaneProps>;
+
+export interface BdsRadarSkeletonProps {
+  width?: string | number;
+  height?: string | number;
+  variant?: 'radar' | 'pulse' | 'subtle';
+  rounded?: string;
+  lines?: number;
+  className?: string;
+}
+export declare const BdsRadarSkeleton: React.FC<BdsRadarSkeletonProps>;
+
+export interface BdsTelemetryTableProps {
+  columns: Array<{
+    key: string;
+    title: string;
+    sortable?: boolean;
+    width?: string;
+    align?: 'left' | 'center' | 'right';
+  }>;
+  data: Array<Record<string, any>>;
+  showDiodes?: boolean;
+  searchable?: boolean;
+  pageSize?: number;
+  onRowClick?: (row: any) => void;
+  className?: string;
+}
+export declare const BdsTelemetryTable: React.FC<BdsTelemetryTableProps>;
+
+export interface BdsSlideOverDrawerProps {
+  isOpen: boolean;
+  onClose: () => void;
+  title: string;
+  subtitle?: string;
+  width?: string;
+  children: React.ReactNode;
+  footer?: React.ReactNode;
+  className?: string;
+}
+export declare const BdsSlideOverDrawer: React.FC<BdsSlideOverDrawerProps>;
+
+// Theme Engine
+export declare const THEME_PRESETS: Record<string, any>;
+export declare function defineTheme(name: string, config: any): any;
+export declare function applyTheme(themeInput: string | any, targetElement?: HTMLElement | null): void;
+export declare function getActiveTheme(): string;
+export declare function onThemeChange(callback: (theme: any) => void): () => void;
+export declare const themeEngine: {
+  THEME_PRESETS: typeof THEME_PRESETS;
+  defineTheme: typeof defineTheme;
+  applyTheme: typeof applyTheme;
+  getActiveTheme: typeof getActiveTheme;
+  onThemeChange: typeof onThemeChange;
+};
+
 
