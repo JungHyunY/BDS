@@ -68,6 +68,7 @@
     "src/tokens",
     "README.md",
     "README_KR.md",
+    "DESIGN.md",
     "LICENSE",
     "tailwind.preset.cjs",
     "bds-agent.config.json"

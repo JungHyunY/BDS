@@ -144,7 +144,14 @@ function handleAgentInit() {
     console.log('   ✔ bds-agent.config.json 생성 완료');
   }
 
-  console.log('\n🎉 모든 AI 코딩 에이전트(Cursor, Gemini, Claude)에 BDS 규칙 주입이 완료되었습니다!\n');
+  // 5. DESIGN.md (SSOT)
+  const designSource = path.resolve(BDS_ROOT, 'DESIGN.md');
+  if (fs.existsSync(designSource)) {
+    fs.copyFileSync(designSource, path.resolve(cwd, 'DESIGN.md'));
+    console.log('   ✔ DESIGN.md 생성 완료');
+  }
+
+  console.log('\n🎉 모든 AI 코딩 에이전트(Cursor, Gemini, Claude)에 DESIGN.md 및 BDS 규칙 주입이 완료되었습니다!\n');
 }
 
 function handleMcp() {

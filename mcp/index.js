@@ -1,5 +1,10 @@
 #!/usr/bin/env node
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { BDS_CATALOG } from './catalog.js';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 /**
  * Official Blueward Design System (BDS) Model Context Protocol (MCP 2.0) Server
@@ -83,6 +88,14 @@ const TOOLS = [
         }
       },
       required: ["markup"]
+    }
+  },
+  {
+    name: "bds_get_design_md",
+    description: "BDS 공식 DESIGN.md(토큰, 컴포넌트 매핑, 모바일 규격, Unslop 규칙 단일 진실 원천) 전문을 반환합니다.",
+    inputSchema: {
+      type: "object",
+      properties: {}
     }
   }
 ];
@@ -195,8 +208,19 @@ function handleToolCall(name, args) {
         warningsCount: warnings.length,
         warnings,
         message: warnings.length === 0
-          ? "모든 마크업이 BDS v2.1 엔터프라이즈 표준을 완벽히 준수합니다."
+          ? "모든 마크업이 BDS v2.2 표준을 완벽히 준수합니다."
           : "일부 원시 HTML 태그가 감지되었습니다. BDS 컴포넌트로 리팩토링하세요."
+      };
+    }
+
+    case "bds_get_design_md": {
+      const designPath = path.resolve(__dirname, "..", "DESIGN.md");
+      if (!fs.existsSync(designPath)) {
+        return { error: "DESIGN.md 파일을 찾을 수 없습니다." };
+      }
+      return {
+        file: "DESIGN.md",
+        content: fs.readFileSync(designPath, "utf-8")
       };
     }
 
