@@ -90,6 +90,70 @@ export interface BdsModalProps {
 }
 export declare const BdsModal: React.FC<BdsModalProps>;
 
+// Core Atomic Primitives (v2.2)
+export interface BdsCheckboxProps {
+  checked?: boolean;
+  indeterminate?: boolean;
+  onChange?: (checked: boolean) => void;
+  label?: string;
+  description?: string;
+  disabled?: boolean;
+  className?: string;
+}
+export declare const BdsCheckbox: React.FC<BdsCheckboxProps>;
+
+export interface BdsTooltipProps {
+  content: React.ReactNode;
+  placement?: 'top' | 'bottom' | 'left' | 'right';
+  children: React.ReactNode;
+  className?: string;
+}
+export declare const BdsTooltip: React.FC<BdsTooltipProps>;
+
+export interface BdsDropdownMenuItem {
+  key?: string;
+  label?: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  shortcut?: string;
+  disabled?: boolean;
+  danger?: boolean;
+  divider?: boolean;
+  onClick?: () => void;
+}
+export interface BdsDropdownMenuProps {
+  trigger: React.ReactNode;
+  items: BdsDropdownMenuItem[];
+  align?: 'left' | 'right';
+  className?: string;
+}
+export declare const BdsDropdownMenu: React.FC<BdsDropdownMenuProps>;
+
+export interface BdsPaginationProps {
+  page: number;
+  totalPages: number;
+  totalItems?: number;
+  onPageChange: (page: number) => void;
+  className?: string;
+}
+export declare const BdsPagination: React.FC<BdsPaginationProps>;
+
+export interface BdsToastOptions {
+  title?: string;
+  description?: string;
+  variant?: 'info' | 'success' | 'warning' | 'error';
+  duration?: number;
+}
+export interface BdsToastProviderProps {
+  children: React.ReactNode;
+  maxToasts?: number;
+  position?: 'top-right' | 'top-center' | 'bottom-left' | 'bottom-right';
+}
+export declare const BdsToastProvider: React.FC<BdsToastProviderProps>;
+export declare function useBdsToast(): {
+  toast: (options: BdsToastOptions) => string;
+  dismiss: (id: string) => void;
+};
+
 // SAP & Enterprise UX Components
 export interface BdsObjectHeaderProps {
   title: string;
@@ -490,7 +554,7 @@ export interface BdsAppShellProps {
 }
 export declare const BdsAppShell: React.FC<BdsAppShellProps>;
 
-// Astryx Tactical & SOC Observability Primitives (v2.1)
+// Astryx Workspace & Observability Primitives (v2.1)
 export interface BdsSplitPaneProps {
   direction?: 'horizontal' | 'vertical';
   initialSplit?: number;

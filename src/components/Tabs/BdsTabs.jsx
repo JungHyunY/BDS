@@ -4,21 +4,24 @@ import React from 'react';
  * BdsTabs (Enterprise Segmented Tabs & Tab Bars)
  */
 export default function BdsTabs({
-  tabs = [
-    { id: 'overview', label: 'Overview', count: null },
-    { id: 'analytics', label: 'Analytics', count: '12' },
-    { id: 'reports', label: 'Reports', count: null },
-    { id: 'settings', label: 'Settings', count: null }
-  ],
+  tabs,
+  items,
   activeTab,
   onChange,
   variant = 'pills', // 'pills' | 'underline' | 'boxed'
   className = ''
 }) {
+  const tabList = tabs || items || [
+    { id: 'overview', label: 'Overview', count: null },
+    { id: 'analytics', label: 'Analytics', count: '12' },
+    { id: 'reports', label: 'Reports', count: null },
+    { id: 'settings', label: 'Settings', count: null }
+  ];
+
   if (variant === 'underline') {
     return (
       <div className={`flex items-center gap-6 border-b border-slate-200 dark:border-[#1C284E] ${className}`}>
-        {tabs.map((tab) => {
+        {tabList.map((tab) => {
           const isActive = activeTab === tab.id;
           return (
             <button
@@ -53,7 +56,7 @@ export default function BdsTabs({
 
   return (
     <div className={`inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-[#060B18] rounded-[var(--bds-radius,10px)] border border-slate-200/80 dark:border-[#1C284E] ${className}`}>
-      {tabs.map((tab) => {
+      {tabList.map((tab) => {
         const isActive = activeTab === tab.id;
         return (
           <button

@@ -2,8 +2,8 @@
  * Blueward Design System (BDS v2.1) - Component & Token Catalog (Astryx-Ready)
  */
 export const BDS_CATALOG = {
-  version: "2.1.0",
-  packageName: "blueward-design-system",
+  version: "2.2.0",
+  packageName: "blueward-it-design-system",
   tokens: {
     colors: {
       primary: { hex: "#0066FF", name: "Blueward Core Blue", tailwind: "bg-[#0066FF] / bg-bds-primary" },
@@ -22,9 +22,60 @@ export const BDS_CATALOG = {
     themes: ["sapphireOps", "sentinelCyber", "sapHorizon", "darkVoid"]
   },
   components: {
-    // 1. Astryx Tactical Primitives
+    // 0. Core Atomic Primitives (v2.2)
+    BdsToastProvider: {
+      category: "Core Atomic Primitives",
+      description: "전역 알림 토스트 프로바이더 & useBdsToast 훅 (info, success, warning, error). 자동 닫힘 및 수동 해제 지원.",
+      props: {
+        maxToasts: { type: "number", default: "5", desc: "동시 표시 최대 토스트 수" },
+        position: { type: "'top-right' | 'top-center' | 'bottom-left' | 'bottom-right'", default: "'bottom-right'" }
+      },
+      example: `const { toast } = useBdsToast();\ntoast({ title: '저장 완료', description: '설정이 반영되었습니다.', variant: 'success' });`
+    },
+    BdsTooltip: {
+      category: "Core Atomic Primitives",
+      description: "호버/포커스 기반 경량 툴팁 (top, bottom, left, right).",
+      props: {
+        content: { type: "React.ReactNode", required: true },
+        placement: { type: "'top' | 'bottom' | 'left' | 'right'", default: "'top'" }
+      },
+      example: `<BdsTooltip content="단축키: Ctrl+S"><BdsButton>저장</BdsButton></BdsTooltip>`
+    },
+    BdsDropdownMenu: {
+      category: "Core Atomic Primitives",
+      description: "외부 클릭 및 ESC 닫기를 지원하는 접근성 드롭다운 액션 메뉴.",
+      props: {
+        trigger: { type: "React.ReactNode", required: true },
+        items: { type: "Array<{ label, icon?, shortcut?, danger?, divider?, onClick? }>", required: true },
+        align: { type: "'left' | 'right'", default: "'right'" }
+      },
+      example: `<BdsDropdownMenu trigger={<BdsButton>더보기</BdsButton>} items={[{ label: '복제', onClick: fn }, { divider: true }, { label: '삭제', danger: true, onClick: del }]} />`
+    },
+    BdsCheckbox: {
+      category: "Core Atomic Primitives",
+      description: "indeterminate(부분 선택)와 라벨/설명을 지원하는 엔터프라이즈 체크박스.",
+      props: {
+        checked: { type: "boolean", default: "false" },
+        indeterminate: { type: "boolean", default: "false" },
+        onChange: { type: "(checked: boolean) => void" },
+        label: { type: "string" }
+      },
+      example: `<BdsCheckbox checked={checked} onChange={setChecked} label="전체 선택" />`
+    },
+    BdsPagination: {
+      category: "Core Atomic Primitives",
+      description: "생략 부호(…)와 총 건수 표시를 지원하는 컴팩트 테이블 페이지네이션.",
+      props: {
+        page: { type: "number", required: true },
+        totalPages: { type: "number", required: true },
+        totalItems: { type: "number" },
+        onPageChange: { type: "(page: number) => void", required: true }
+      },
+      example: `<BdsPagination page={page} totalPages={12} totalItems={240} onPageChange={setPage} />`
+    },
+    // 1. Astryx Workspace & Observability Primitives
     BdsSplitPane: {
-      category: "Tactical Primitives",
+      category: "Workspace & Observability",
       description: "SOC 관제 다중 분할 뷰어 (Astryx Primitive). 패킷 덤프 vs 디코더, SAP 페이로드 vs Clean Core 코드 비교를 위한 드래그 리사이즈 및 패널 접기 지원.",
       props: {
         direction: { type: "'horizontal' | 'vertical'", default: "'horizontal'", desc: "분할 방향" },
@@ -42,7 +93,7 @@ export const BDS_CATALOG = {
 />`
     },
     BdsRadarSkeleton: {
-      category: "Tactical Primitives",
+      category: "Workspace & Observability",
       description: "레이더 스캔라인 빔 애니메이션 스켈레톤 (Astryx Primitive). 고밀도 텔레메트리 로딩 및 SOC 관제 화면의 감속 로더.",
       props: {
         width: { type: "string | number", default: "'100%'", desc: "너비" },
@@ -53,7 +104,7 @@ export const BDS_CATALOG = {
       example: `<BdsRadarSkeleton width="100%" height="240px" variant="radar" />`
     },
     BdsTelemetryTable: {
-      category: "Tactical Primitives",
+      category: "Workspace & Observability",
       description: "고밀도 실시간 텔레메트리 테이블 (Astryx Primitive). 0.5s 상태 다이오드, 초당 수십 건 실시간 패킷 정렬, 검색 및 긴급 필터 지원.",
       props: {
         columns: { type: "Array<{ key: string, title: string, sortable?: boolean, width?: string, align?: 'left'|'center'|'right' }>", required: true },
@@ -75,7 +126,7 @@ export const BDS_CATALOG = {
 />`
     },
     BdsSlideOverDrawer: {
-      category: "Tactical Primitives",
+      category: "Workspace & Observability",
       description: "엔터프라이즈 하이덴시티 슬라이드오버 드로어 (Astryx Primitive). 위협 엔티티 상세, SAP 전표 드릴다운, WAI-ARIA 포커스 트래핑 내장.",
       props: {
         isOpen: { type: "boolean", required: true, desc: "드로어 표시 여부" },
@@ -376,7 +427,7 @@ import {
   BdsSplitPane,
   BdsLogConsole,
   BdsStatusBeacon
-} from 'blueward-design-system';
+} from 'blueward-it-design-system';
 import { Database, ShieldAlert, Cpu, Zap } from 'lucide-react';
 
 export function SentinelObservabilityDashboard() {
@@ -437,7 +488,7 @@ export function SentinelObservabilityDashboard() {
   );
 }`,
     clean_core_studio: `import React from 'react';
-import { BdsAppShell, BdsCodeDiff, BdsRcaDrawer, BdsStatusBeacon } from 'blueward-design-system';
+import { BdsAppShell, BdsCodeDiff, BdsRcaDrawer, BdsStatusBeacon } from 'blueward-it-design-system';
 
 export function CleanCoreStudio() {
   return (

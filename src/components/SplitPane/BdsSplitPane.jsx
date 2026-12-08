@@ -9,6 +9,7 @@ export function BdsSplitPane({
   direction = 'horizontal',
   initialSplit = 50,
   minSize = 15,
+  stackOnMobile = true,
   leftPane,
   rightPane,
   className = ''
@@ -16,16 +17,26 @@ export function BdsSplitPane({
   const [split, setSplit] = useState(initialSplit);
   const [isDragging, setIsDragging] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(null); // 'left' | 'right' | null
+  const [isMobile, setIsMobile] = useState(false);
   const containerRef = useRef(null);
 
-  const isHorizontal = direction === 'horizontal';
+  useEffect(() => {
+    if (!stackOnMobile || typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 767px)');
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, [stackOnMobile]);
 
-  const handleMouseDown = useCallback((e) => {
+  const isHorizontal = direction === 'horizontal' && !isMobile;
+
+  const handlePointerDown = useCallback((e) => {
     e.preventDefault();
     setIsDragging(true);
   }, []);
 
-  const handleMouseMove = useCallback(
+  const handlePointerMove = useCallback(
     (e) => {
       if (!isDragging || !containerRef.current) return;
       const rect = containerRef.current.getBoundingClientRect();
@@ -47,20 +58,20 @@ export function BdsSplitPane({
     [isDragging, isHorizontal, minSize]
   );
 
-  const handleMouseUp = useCallback(() => {
+  const handlePointerUp = useCallback(() => {
     setIsDragging(false);
   }, []);
 
   useEffect(() => {
     if (isDragging) {
-      window.addEventListener('mousemove', handleMouseMove);
-      window.addEventListener('mouseup', handleMouseUp);
+      window.addEventListener('pointermove', handlePointerMove);
+      window.addEventListener('pointerup', handlePointerUp);
     }
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
     };
-  }, [isDragging, handleMouseMove, handleMouseUp]);
+  }, [isDragging, handlePointerMove, handlePointerUp]);
 
   const leftSize = isCollapsed === 'left' ? 0 : isCollapsed === 'right' ? 100 : split;
   const rightSize = 100 - leftSize;
@@ -75,7 +86,7 @@ export function BdsSplitPane({
       {/* Left / Top Pane */}
       <div
         style={{
-          [isHorizontal ? 'width' : 'height']: `${leftSize}%`,
+          [isHorizontal ? 'width' : 'height']: isMobile ? 'auto' : `${leftSize}%`,
           display: isCollapsed === 'left' ? 'none' : 'block'
         }}
         className="overflow-auto relative transition-[width,height] duration-75 ease-out"
@@ -85,8 +96,8 @@ export function BdsSplitPane({
 
       {/* Resizer Handle */}
       <div
-        onMouseDown={handleMouseDown}
-        className={`relative z-20 flex items-center justify-center select-none transition-colors ${
+        onPointerDown={handlePointerDown}
+        className={`relative z-20 flex items-center justify-center select-none touch-none transition-colors ${
           isHorizontal
             ? 'w-2 hover:w-2.5 cursor-col-resize border-x border-slate-200 dark:border-[#1C284E] bg-slate-100 dark:bg-[#060B18] hover:bg-[#0066FF]/20 dark:hover:bg-[#00C2FF]/30'
             : 'h-2 hover:h-2.5 cursor-row-resize border-y border-slate-200 dark:border-[#1C284E] bg-slate-100 dark:bg-[#060B18] hover:bg-[#0066FF]/20 dark:hover:bg-[#00C2FF]/30'

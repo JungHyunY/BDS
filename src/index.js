@@ -12,7 +12,13 @@ export {
   BdsSlider,
   BdsModal,
   BdsSelect,
-  // Astryx Tactical & SOC Observability Primitives (v2.1)
+  BdsCheckbox,
+  BdsTooltip,
+  BdsDropdownMenu,
+  BdsPagination,
+  BdsToastProvider,
+  useBdsToast,
+  // Astryx Workspace & Observability Primitives (v2.1)
   BdsSplitPane,
   BdsRadarSkeleton,
   BdsTelemetryTable,

@@ -38,12 +38,12 @@ export default function BdsModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="bds-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#060B18]/75 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 bg-[#060B18]/75 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
         className={cn(
-          'w-full bg-white dark:bg-[#0B132B] border border-slate-200 dark:border-[#1C284E] rounded-[var(--bds-radius,10px)] shadow-2xl overflow-hidden flex flex-col max-h-[90vh] transition-all border-t-2 border-t-[#0066FF]',
+          'w-full bg-white dark:bg-[#0B132B] border border-slate-200 dark:border-[#1C284E] rounded-t-2xl sm:rounded-[var(--bds-radius,10px)] shadow-2xl overflow-hidden flex flex-col max-h-[92dvh] transition-all border-t-2 border-t-[#0066FF]',
           sizeStyles[size],
           className
         )}

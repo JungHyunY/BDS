@@ -1,6 +1,6 @@
 {
-  "name": "blueward-design-system",
-  "version": "2.1.0",
+  "name": "blueward-it-design-system",
+  "version": "2.2.0",
   "description": "Official Enterprise React UI Design System for Blueward (BDS v2.1 Astryx-Ready) - SAP Clean Core Studio, Sentinel AIOps Observability, Fiori Enterprise UX, and Astryx Architecture",
   "author": "Blueward Team",
   "license": "MIT",

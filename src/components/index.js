@@ -7,8 +7,13 @@ export { default as BdsSwitch } from './Switch/BdsSwitch';
 export { default as BdsSlider } from './Slider/BdsSlider';
 export { default as BdsModal } from './Modal/BdsModal';
 export { default as BdsSelect } from './Select/BdsSelect';
+export { default as BdsCheckbox } from './Checkbox/BdsCheckbox';
+export { default as BdsTooltip } from './Tooltip/BdsTooltip';
+export { default as BdsDropdownMenu } from './DropdownMenu/BdsDropdownMenu';
+export { default as BdsPagination } from './Pagination/BdsPagination';
+export { BdsToastProvider, useBdsToast } from './Toast/BdsToast';
 
-// Astryx Tactical & SOC Observability Primitives (v2.1)
+// Astryx Workspace & Observability Primitives (v2.1)
 export { default as BdsSplitPane } from './SplitPane/BdsSplitPane';
 export { default as BdsRadarSkeleton } from './RadarSkeleton/BdsRadarSkeleton';
 export { default as BdsTelemetryTable } from './TelemetryTable/BdsTelemetryTable';

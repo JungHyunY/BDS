@@ -2,7 +2,7 @@
 
 > **Enterprise React UI Component Library & Design System tailored for Dashboard, Observability, and SAP Fiori Workflows.**
 
-[![npm version](https://img.shields.io/npm/v/blueward-design-system.svg?color=blue)](https://www.npmjs.com/package/blueward-design-system)
+[![npm version](https://img.shields.io/npm/v/blueward-it-design-system.svg?color=blue)](https://www.npmjs.com/package/blueward-it-design-system)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6.svg)](https://www.typescriptlang.org/)
 [![React 19 Ready](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
@@ -37,13 +37,13 @@
 ## 3. Installation
 
 ```bash
-npm install blueward-design-system clsx tailwind-merge
+npm install blueward-it-design-system clsx tailwind-merge
 ```
 
 Or using Yarn / pnpm:
 ```bash
-yarn add blueward-design-system clsx tailwind-merge
-pnpm add blueward-design-system clsx tailwind-merge
+yarn add blueward-it-design-system clsx tailwind-merge
+pnpm add blueward-it-design-system clsx tailwind-merge
 ```
 
 ---
@@ -58,7 +58,7 @@ import {
   BdsObjectHeader,
   BdsDataTable,
   BdsThemeProvider
-} from 'blueward-design-system';
+} from 'blueward-it-design-system';
 import { Database } from 'lucide-react';
 
 export function App() {
@@ -87,7 +87,7 @@ BDS v1.2 introduces enterprise 12-column grid layout controls and real-time obse
 ### 5.1 Responsive 12-Column Grid (`BdsGrid`, `BdsGridCol`)
 
 ```tsx
-import { BdsGrid, BdsGridCol } from 'blueward-design-system';
+import { BdsGrid, BdsGridCol } from 'blueward-it-design-system';
 
 export function DashboardLayout() {
   return (
@@ -106,7 +106,7 @@ export function DashboardLayout() {
 ### 5.2 Real-time Status Beacon (`BdsStatusBeacon`)
 
 ```tsx
-import { BdsStatusBeacon } from 'blueward-design-system';
+import { BdsStatusBeacon } from 'blueward-it-design-system';
 
 // Status: 'online' | 'warning' | 'critical' | 'busy' | 'maintenance' | 'offline'
 <BdsStatusBeacon status="online" label="Production Gateway" metric="24ms" pulse />
@@ -117,7 +117,7 @@ import { BdsStatusBeacon } from 'blueward-design-system';
 ### 5.3 Resource Metric Gauge (`BdsMetricGauge`)
 
 ```tsx
-import { BdsMetricGauge } from 'blueward-design-system';
+import { BdsMetricGauge } from 'blueward-it-design-system';
 import { Cpu } from 'lucide-react';
 
 // Circular gauge
@@ -144,7 +144,7 @@ import { Cpu } from 'lucide-react';
 ### 5.4 Node Health Monitor Card (`BdsNodeMonitorCard`)
 
 ```tsx
-import { BdsNodeMonitorCard } from 'blueward-design-system';
+import { BdsNodeMonitorCard } from 'blueward-it-design-system';
 
 <BdsNodeMonitorCard
   nodeId="RFC-GW-01"
@@ -163,7 +163,7 @@ import { BdsNodeMonitorCard } from 'blueward-design-system';
 ### 5.5 Streaming Log Console (`BdsLogConsole`)
 
 ```tsx
-import { BdsLogConsole } from 'blueward-design-system';
+import { BdsLogConsole } from 'blueward-it-design-system';
 
 const sampleLogs = [
   { timestamp: '14:28:01', level: 'INFO', source: 'RFC-Pool', message: 'Connection established to SAP ERP' },
@@ -185,7 +185,7 @@ const sampleLogs = [
 ### 5.6 Incident Alert Banner (`BdsIncidentBanner`)
 
 ```tsx
-import { BdsIncidentBanner } from 'blueward-design-system';
+import { BdsIncidentBanner } from 'blueward-it-design-system';
 
 <BdsIncidentBanner
   severity="critical"

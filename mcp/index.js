@@ -9,13 +9,13 @@ import { BDS_CATALOG } from './catalog.js';
 const TOOLS = [
   {
     name: "bds_list_components",
-    description: "블루어드 디자인 시스템(BDS)에 등록된 모든 29종 UI 컴포넌트 목록과 카테고리(Tactical Primitives, Observability, Clean Core, SAP ERP, Core UI)를 조회합니다.",
+    description: "블루어드 디자인 시스템(BDS)에 등록된 모든 29종 UI 컴포넌트 목록과 카테고리(Workspace & Observability, Observability, Clean Core, SAP ERP, Core UI)를 조회합니다.",
     inputSchema: {
       type: "object",
       properties: {
         category: {
           type: "string",
-          description: "선택적 카테고리 필터 ('Tactical Primitives' | 'Observability & Monitoring' | 'Clean Core & AI Suite' | 'SAP & ERP Suite' | 'Core UI')"
+          description: "선택적 카테고리 필터 ('Workspace & Observability' | 'Observability & Monitoring' | 'Clean Core & AI Suite' | 'SAP & ERP Suite' | 'Core UI')"
         }
       }
     }

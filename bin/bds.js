@@ -159,8 +159,8 @@ function handleMcp() {
 function handleInit() {
   handleAgentInit();
   console.log('💡 BDS Tailwind 프리셋 및 폰트 설정 가이드:');
-  console.log('   1. tailwind.config.js에 presets: [require("blueward-design-system/preset")] 추가');
-  console.log('   2. 최상단에 import "blueward-design-system/dist/tokens.css" 추가\n');
+  console.log('   1. tailwind.config.js에 presets: [require("blueward-it-design-system/preset")] 추가');
+  console.log('   2. 최상단에 import "blueward-it-design-system/dist/tokens.css" 추가\n');
 }
 
 function printHelp() {

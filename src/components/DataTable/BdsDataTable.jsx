@@ -39,6 +39,7 @@ export function BdsDataTable({
   data = [],
   selectable = true,
   pageSize = 5,
+  rowKey,
   onRowClick,
   onSelectionChange,
   onSelectRow,
@@ -47,6 +48,13 @@ export function BdsDataTable({
   const [sortConfig, setSortConfig] = useState({ key: null, direction: null });
   const [selectedIds, setSelectedIds] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
+
+  const getRowId = (row, index) => {
+    if (rowKey) {
+      return typeof rowKey === 'function' ? rowKey(row, index) : row[rowKey];
+    }
+    return row.id ?? row.key ?? row._id ?? `row-${index}`;
+  };
 
   const notifySelection = (next) => {
     setSelectedIds(next);
@@ -82,14 +90,21 @@ export function BdsDataTable({
     return sortedData.slice(start, start + pageSize);
   }, [sortedData, currentPage, pageSize]);
 
-  const allSelected = paginatedData.length > 0 && paginatedData.every((row) => selectedIds.includes(row.id));
+  const allSelected =
+    paginatedData.length > 0 &&
+    paginatedData.every((row, idx) =>
+      selectedIds.includes(getRowId(row, (currentPage - 1) * pageSize + idx))
+    );
 
   const toggleAll = () => {
+    const pageKeys = paginatedData.map((r, idx) =>
+      getRowId(r, (currentPage - 1) * pageSize + idx)
+    );
     if (allSelected) {
-      const next = selectedIds.filter((id) => !paginatedData.some((r) => r.id === id));
+      const next = selectedIds.filter((id) => !pageKeys.includes(id));
       notifySelection(next);
     } else {
-      const next = Array.from(new Set([...selectedIds, ...paginatedData.map((r) => r.id)]));
+      const next = Array.from(new Set([...selectedIds, ...pageKeys]));
       notifySelection(next);
     }
   };
@@ -173,11 +188,12 @@ export function BdsDataTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200/60 dark:divide-[#1C284E]/70">
-            {paginatedData.map((row) => {
-              const isSelected = selectedIds.includes(row.id);
+            {paginatedData.map((row, idx) => {
+              const rowId = getRowId(row, (currentPage - 1) * pageSize + idx);
+              const isSelected = selectedIds.includes(rowId);
               return (
                 <tr
-                  key={row.id}
+                  key={rowId}
                   onClick={() => onRowClick && onRowClick(row)}
                   className={`transition ${
                     isSelected
@@ -189,8 +205,8 @@ export function BdsDataTable({
                     <td className="py-3 px-4 text-center">
                       <button
                         type="button"
-                        onClick={(e) => toggleRow(row.id, e)}
-                        aria-label={`Select row ${row.id}`}
+                        onClick={(e) => toggleRow(rowId, e)}
+                        aria-label={`Select row ${rowId}`}
                         className={`w-4 h-4 rounded flex items-center justify-center border transition ${
                           isSelected
                             ? 'bg-[#0066FF] border-[#0066FF] text-white'

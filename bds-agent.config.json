@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "name": "blueward-design-system-agent-rules",
+  "name": "blueward-it-design-system-agent-rules",
   "version": "2.1.0",
   "description": "Enterprise SOC Sentinel & SAP Clean Core UI Standards for AI Coding Agents",
   "rules": {
@@ -38,7 +38,7 @@
       "availableThemes": ["sapphireOps", "sentinelCyber", "sapHorizon", "darkVoid"],
       "method": "defineTheme / applyTheme via CSS Custom Properties"
     },
-    "tacticalPrimitives": {
+    "workspacePrimitives": {
       "splitPane": "BdsSplitPane",
       "radarSkeleton": "BdsRadarSkeleton",
       "telemetryGrid": "BdsTelemetryTable",

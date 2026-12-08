@@ -57,7 +57,7 @@ import {
   BdsCodeDiff,
   BdsRcaDrawer,
   BdsAppShell,
-  // Astryx Tactical & SOC Primitives
+  // Astryx Workspace & Observability Primitives
   BdsSplitPane,
   BdsRadarSkeleton,
   BdsTelemetryTable,
@@ -155,7 +155,7 @@ export default function App() {
   const [shellNav, setShellNav] = useState('clean-studio');
   const [patchApplied, setPatchApplied] = useState(false);
 
-  // Astryx Tactical Primitives Interactive States
+  // Astryx Workspace Primitives Interactive States
   const [astryxDrawerOpen, setAstryxDrawerOpen] = useState(false);
   const [currentTheme, setCurrentTheme] = useState('sapphireOps');
 
@@ -197,7 +197,7 @@ export default function App() {
     { id: 'sap-fiori', label: '03. SAP S/4HANA Fiori', count: '7' },
     { id: 'observability', label: '04. Sentinel AIOps', count: '8' },
     { id: 'clean-core', label: '05. Clean Core AI Studio', count: '3' },
-    { id: 'astryx', label: '06. Astryx Tactical & Primitives', count: '4' }
+    { id: 'astryx', label: '06. Workspace & Observability', count: '4' }
   ];
 
   return (
@@ -205,41 +205,41 @@ export default function App() {
       <div className="min-h-screen bg-[#F8FAFC] dark:bg-[#060B18] text-slate-900 dark:text-slate-100 font-sans transition-colors duration-200">
         {/* Top Global Header */}
         <header className="sticky top-0 z-40 border-b border-slate-200 dark:border-[#1C284E] bg-white/95 dark:bg-[#0B132B]/95 backdrop-blur-md">
-          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-[10px] bg-[#0066FF] flex items-center justify-center text-white shadow-sm border border-[#0052CC]">
-                <Shield className="w-5 h-5" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 sm:py-0 sm:h-16 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-[10px] bg-[#0066FF] flex items-center justify-center text-white shadow-sm border border-[#0052CC] shrink-0">
+                <Shield className="w-4 h-4 sm:w-5 sm:h-5" />
               </div>
-              <div>
-                <div className="flex items-center gap-2">
-                  <span className="font-extrabold tracking-tight text-sm text-slate-900 dark:text-white">
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                  <span className="font-extrabold tracking-tight text-xs sm:text-sm text-slate-900 dark:text-white truncate">
                     BLUEWARD DESIGN SYSTEM
                   </span>
-                  <BdsBadge variant="brand" dot>v2.1.0</BdsBadge>
-                  <BdsBadge variant="forward">33 Components [Astryx-Ready]</BdsBadge>
+                  <BdsBadge variant="brand" dot>v2.2.0</BdsBadge>
+                  <span className="hidden sm:inline-flex"><BdsBadge variant="forward">38 Components [Astryx-Ready]</BdsBadge></span>
                 </div>
-                <p className="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                <p className="hidden md:block text-[11px] font-mono text-slate-500 dark:text-slate-400">
                   Blue Chip Enterprise Reliability + Forward AI Velocity · AgentBlueS &amp; Sentinel Standard
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3">
-              <BdsStatusBeacon status="online" label="MCP Server Ready" metric="29 Specs" size="sm" />
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="hidden md:inline-flex"><BdsStatusBeacon status="online" label="MCP Server Ready" metric="34 Specs" size="sm" /></span>
               <button
                 type="button"
                 onClick={() => setDarkMode(!darkMode)}
-                className="px-3 py-1.5 rounded-[10px] border border-slate-200 dark:border-[#1C284E] bg-slate-50 dark:bg-[#111C3D] hover:border-[#0066FF] dark:hover:border-[#00C2FF] text-xs font-semibold flex items-center gap-2 transition"
+                className="px-2.5 sm:px-3 py-1.5 rounded-[10px] border border-slate-200 dark:border-[#1C284E] bg-slate-50 dark:bg-[#111C3D] hover:border-[#0066FF] dark:hover:border-[#00C2FF] text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition"
               >
                 {darkMode ? (
                   <>
                     <Sun className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Light Surface</span>
+                    <span className="hidden sm:inline">Light Surface</span>
                   </>
                 ) : (
                   <>
                     <Moon className="w-3.5 h-3.5 text-[#0066FF]" />
-                    <span>Sapphire Dark</span>
+                    <span className="hidden sm:inline">Sapphire Dark</span>
                   </>
                 )}
               </button>
@@ -247,7 +247,7 @@ export default function App() {
           </div>
 
           {/* Domain Navigation Bar */}
-          <div className="max-w-7xl mx-auto px-6 py-2.5 border-t border-slate-100 dark:border-[#1C284E]/80 flex flex-wrap items-center justify-between gap-4 bg-slate-50/60 dark:bg-[#060B18]/60">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 border-t border-slate-100 dark:border-[#1C284E]/80 flex items-center justify-between gap-4 bg-slate-50/60 dark:bg-[#060B18]/60 overflow-x-auto">
             <BdsTabs
               tabs={domainTabs}
               activeTab={activeDomain}
@@ -918,7 +918,7 @@ export default function App() {
             </div>
           )}
 
-          {/* 06. Astryx Tactical & Primitives Section */}
+          {/* 06. Workspace & Observability Section */}
           {activeDomain === 'astryx' && (
             <div className="space-y-8 animate-fadeIn">
               {/* Theme Presets Switcher Bar */}

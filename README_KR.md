@@ -2,7 +2,7 @@
 
 > **대시보드, 관제 모니터링, SAP Fiori 워크플로우에 최적화된 엔터프라이즈 React UI 컴포넌트 라이브러리**
 
-[![npm version](https://img.shields.io/npm/v/blueward-design-system.svg?color=blue)](https://www.npmjs.com/package/blueward-design-system)
+[![npm version](https://img.shields.io/npm/v/blueward-it-design-system.svg?color=blue)](https://www.npmjs.com/package/blueward-it-design-system)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6.svg)](https://www.typescriptlang.org/)
 [![React 19 Ready](https://img.shields.io/badge/React-19-61DAFB.svg)](https://react.dev/)
@@ -37,13 +37,13 @@
 ## 3. 설치 방법
 
 ```bash
-npm install blueward-design-system clsx tailwind-merge
+npm install blueward-it-design-system clsx tailwind-merge
 ```
 
 또는 Yarn / pnpm:
 ```bash
-yarn add blueward-design-system clsx tailwind-merge
-pnpm add blueward-design-system clsx tailwind-merge
+yarn add blueward-it-design-system clsx tailwind-merge
+pnpm add blueward-it-design-system clsx tailwind-merge
 ```
 
 ---
@@ -58,7 +58,7 @@ import {
   BdsObjectHeader,
   BdsDataTable,
   BdsThemeProvider
-} from 'blueward-design-system';
+} from 'blueward-it-design-system';
 import { Database } from 'lucide-react';
 
 export function App() {
@@ -89,7 +89,7 @@ BDS v1.2는 클라우드 관제 대시보드와 엔터프라이즈 인프라 모
 반응형 브레이크포인트(`sm`, `md`, `lg`, `xl`) 및 자동 정렬(`autoFit`)을 지원합니다.
 
 ```tsx
-import { BdsGrid, BdsGridCol } from 'blueward-design-system';
+import { BdsGrid, BdsGridCol } from 'blueward-it-design-system';
 
 export function MonitoringDashboard() {
   return (
@@ -113,7 +113,7 @@ export function MonitoringDashboard() {
 시스템 가동 상태를 시각적 펄스 애니메이션과 뱃지/인라인 형태로 표현합니다.
 
 ```tsx
-import { BdsStatusBeacon } from 'blueward-design-system';
+import { BdsStatusBeacon } from 'blueward-it-design-system';
 
 // 상태 옵션: 'online' | 'warning' | 'critical' | 'busy' | 'maintenance' | 'offline'
 <BdsStatusBeacon status="online" label="SAP Gateway 정상" metric="18ms" pulse />
@@ -126,7 +126,7 @@ import { BdsStatusBeacon } from 'blueward-design-system';
 임계치(경고/위험) 기반의 색상 변화를 지원하는 원형(Circular) 및 선형(Linear) 게이지입니다.
 
 ```tsx
-import { BdsMetricGauge } from 'blueward-design-system';
+import { BdsMetricGauge } from 'blueward-it-design-system';
 import { Cpu } from 'lucide-react';
 
 // 원형 게이지
@@ -155,7 +155,7 @@ import { Cpu } from 'lucide-react';
 마이크로서비스, RFC 게이트웨이, DB 인스턴스의 주요 지표(지연시간, CPU, 메모리)를 집약한 카드입니다.
 
 ```tsx
-import { BdsNodeMonitorCard } from 'blueward-design-system';
+import { BdsNodeMonitorCard } from 'blueward-it-design-system';
 
 <BdsNodeMonitorCard
   nodeId="RFC-GW-01"
@@ -176,7 +176,7 @@ import { BdsNodeMonitorCard } from 'blueward-design-system';
 실시간 로그 스트리밍, 로그 레벨 필터링, 키워드 검색, 복사 및 자동 스크롤을 지원합니다.
 
 ```tsx
-import { BdsLogConsole } from 'blueward-design-system';
+import { BdsLogConsole } from 'blueward-it-design-system';
 
 const sampleLogs = [
   { timestamp: '14:28:01', level: 'INFO', source: 'RFC-Pool', message: 'SAP ERP 세션 정상 연결' },
@@ -200,7 +200,7 @@ const sampleLogs = [
 심각도(Critical, Warning, Info, Success)에 따른 즉각적인 대응 액션을 유도하는 알림 배너입니다.
 
 ```tsx
-import { BdsIncidentBanner } from 'blueward-design-system';
+import { BdsIncidentBanner } from 'blueward-it-design-system';
 
 <BdsIncidentBanner
   severity="critical"
