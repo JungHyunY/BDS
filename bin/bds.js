@@ -8,7 +8,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -38,6 +38,14 @@ switch (command) {
 
   case 'init':
     handleInit();
+    break;
+
+  case 'lint':
+    handleLint(args.slice(1));
+    break;
+
+  case 'check-drift':
+    handleCheckDrift();
     break;
 
   default:
@@ -170,6 +178,18 @@ function handleInit() {
   console.log('   2. 최상단에 import "blueward-it-design-system/dist/tokens.css" 추가\n');
 }
 
+function handleLint(lintArgs) {
+  const lintScript = path.resolve(BDS_ROOT, 'scripts/lint-ui.mjs');
+  const res = spawnSync(process.execPath, [lintScript, ...lintArgs], { stdio: 'inherit' });
+  process.exit(res.status ?? 1);
+}
+
+function handleCheckDrift() {
+  const driftScript = path.resolve(BDS_ROOT, 'scripts/check-drift.mjs');
+  const res = spawnSync(process.execPath, [driftScript], { stdio: 'inherit' });
+  process.exit(res.status ?? 1);
+}
+
 function printHelp() {
   console.log(`사용법: npx bds <명령어>
 
@@ -179,6 +199,8 @@ function printHelp() {
   agent-init           프로젝트에 Cursor, Gemini, Claude용 BDS 규칙을 자동 주입합니다.
   mcp                  BDS MCP 2.0 서버를 표준 입출력(stdio)으로 가동합니다.
   init                 BDS 기본 에이전트 룰과 설정을 프로젝트에 초기화합니다.
+  lint [path]          대상 경로의 UI 코드를 BDS 린터로 검증합니다 (--strict-raw 지원).
+  check-drift          BDS 토큰·카탈로그·DESIGN.md 정합성(Zero-Drift)을 검증합니다.
 `);
 }
 

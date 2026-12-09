@@ -441,7 +441,7 @@ export function SentinelObservabilityDashboard() {
             <h1 className="text-xl font-bold tracking-tight text-white">BLUEWARD SENTINEL AIOps HQ</h1>
             <BdsStatusBeacon status="online" label="SOC LIVE" pulse={true} />
           </div>
-          <p className="text-xs text-slate-400 mt-1">실시간 전술 위협 탐지 및 Clean Core 관제</p>
+          <p className="text-xs text-slate-400 mt-1">실시간 보안 위협 탐지 및 Clean Core 관제</p>
         </div>
         <BdsDateRangePicker
           startDate={dateRange[0]}
